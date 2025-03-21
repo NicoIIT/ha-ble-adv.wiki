@@ -24,7 +24,7 @@ We suppose here that you have a particular HA install and then you are familiar 
 
 In order to put in place this workaround, one will need to define the following:
 1. Create a shared folder on the docker host, for what follows we will say it is `/data/shared_volume`
-2. In this folder, download the `async_server.py` that you will find [here](https://gist.github.com/NicoIIT/95406ba2ea694da9b9d15cea16192092) and copy it in the shared folder `/data/shared_volume`
+2. Download the `async_server.py` that you will find [here](https://gist.github.com/NicoIIT/95406ba2ea694da9b9d15cea16192092) and copy it in the shared folder `/data/shared_volume`
 3. If your HA container is not running as 'root' user, modify the `chown` command in this file to set it with its user ID / Group ID
 4. Define a new container that we will call 'tunnel_socket' in your docker compose, and start it:
 ```yaml
@@ -41,7 +41,7 @@ services:
     restart: unless-stopped
 
 ```
-5. Modify you HA container by adding the same mount and environment variable, and restart it:
+5. Modify you HA container by adding the same volume and environment variable, and restart it:
 ```yaml
     environment:
       - TUNNEL_SOCKET_FILE=/tunnel_socket/hci.sock
