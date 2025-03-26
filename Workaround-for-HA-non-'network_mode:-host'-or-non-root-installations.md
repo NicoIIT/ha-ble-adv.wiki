@@ -37,6 +37,8 @@ services:
     volumes:
       - /data/shared_volume:/tunnel_socket
     entrypoint: ["python", "-u", "/tunnel_socket/async_server.py"]
+    cap_add:
+      - NET_ADMIN
     network_mode: host
     restart: unless-stopped
 
