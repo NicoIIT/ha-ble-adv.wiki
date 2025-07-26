@@ -1,0 +1,136 @@
+The goal of this page is to help you resolve common issues and avoid opening useless `Bug Report` (costly for you to open and for me to investigate). If you open a `Bug Report` please specify ALL the steps that you have verified as OK, and the one that is failing.
+
+# Step 1: Minimum Requirements
+The minimum config with which this component _may_ work.
+
+## Step 1.1: Supported Android Phone App
+This component is based on the protocol used by a list of Supported Android Phone Apps. You MUST be able to control your device with one of those App, or at least be sure the device provider specifies that one of those Supported Phone App can control your device.
+
+If it is not the case, but you are __SURE__ a Phone App using BLE Advertising is controlling your device, you can request for the [Support of this new App](https://github.com/NicoIIT/ha-ble-adv/issues/new?template=new_app.yml), but this is a very complex and time consuming step for both you and me, so be sure you really want to do so and be ready to spend a lot of time in testing and debugging.
+
+TODO: Create an helper page to help user to know if an App is using BLE Advertising.
+
+## Step 1.2: Bluetooth Adapter
+You can use 2 types of Bluetooth Adapter, depending if your Host is supporting it or not.
+
+## Step 1.2a: Using the Host Bluetooth Adapter
+This is the easiest but it requires the following:
+* Your HOST OS is Linux Based: the way we use the Bluetooth Stack is not available if your host is on macOS or Windows (and it will never be)
+* You have a Bluetooth Adapter available on your Host (either directly or on a USB stick)
+* Your HA is installed either:
+    * using HASS OS (standard install)
+    * using docker container with HA container installed as root user and network mode 'host' (direct access to host network). A workaround is available [here](https://github.com/NicoIIT/ha-ble-adv/wiki/Workaround-for-HA-non-'network_mode:-host'-or-non-root-installations) in case your HA container is not root or cannot access the host network directly, but it can be difficult to put in place.
+
+If your base HA install does not follow those requirements then you cannot use the Host Bluetooth Adapter, but you can still use the second option with a `ble_adv_proxy`.
+
+## Step 1.2b: Using a `ble_adv_proxy`
+This requires to have an ESP32 and install on it a `ble_adv_proxy`. Please be sure you managed to create a `ble_adv_proxy` following the dedicated [doc](https://github.com/NicoIIT/esphome-ble_adv_proxy?tab=readme-ov-file#esphome-custom-component-ble_adv_proxy), and that you linked it to your Home Assistant.
+
+TODO: Create an helper page on how to activate Debug Logs in Home Assistant.
+
+With `ble_adv` added to your HA yaml configuration, you should see the following log a few seconds after HA start (if your ESPHome device is named `esp-proxy`):
+```
+2025-07-26 13:39:38.055 INFO (MainThread) [custom_components.ble_adv.adapters] [esp-proxy] ESPHome ble_adv_proxy connected: esp-proxy
+```
+
+If it is not the case then there is an issue in between HA and your ESPHome device, please check ESPHome doc to ensure your component is linked to HA.
+
+## Step 1.3: Physical Configuration
+Most of the issues are due to Bluetooth Range so for test purpose you should ensure that:
+* You (and your phone) are located less than 3 meters away from the Bluetooth Adapter, and in direct view (no wall).
+* The device you want to control is located less than 3 meters away from the Bluetooth Adapter, and in direct view (no wall).
+
+# Step 2: ha-ble-adv component Install
+This is the step concerning the installation of the component using HACS. Nobody ever reported an issue at this step. In case you have issue at install time please refer to HACS doc.
+
+# Step 3: Configuration Discovery and Validation
+This is the step where you try to discover or manually enter configuration(s) of your device.
+
+## Step 3.1: Adapter Discovery
+If no adapter is found, please recheck step 1.2.
+
+## Step 3.2: Device Discovery and validation
+Please check the relevant step either 3.2a or 3.2b or 3.2c
+
+## Step 3.2a: Duplicate Config Flow
+Please be sure the controller you want to duplicate the config from is properly controlling the device: if it is not the case then duplicating its config is useless...
+
+### Step 3.2a.1: Discovery 
+If no configuration is discovered when you press the button of the controller:
+* First of all please recheck Step 1.3.
+* If the controller you want to duplicate is a Supported Phone App then you probably have a technical issue with your Bluetooth Adapter. If you have a `ble_adv_proxy` you can check the Bluetooth Range with this [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-Bluetooth-Range-of-a-ble_adv_proxy).
+* If the controller you want to duplicate is a Physical Remote then it is possible that it is not supported yet, you can request to have it supported via the dedicated [New Physical Remote Feature Request](https://github.com/NicoIIT/ha-ble-adv/issues/new?template=new_remote.yml).
+
+### Step 3.2a.2: Validation
+
+If one or several configurations are detected but that none of them are making the light blink, then it is probably a Bluetooth Range issue:
+* First of all please recheck Step 1.3.
+* You can check it with the dedicated [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-Bluetooth-Range-of-a-ble_adv_proxy) in case using a ble_adv_proxy.
+
+## Step 3.2b: Manual Input (Expert) Flow
+Using this flow means you KNOW what you are doing, for instance you may be migrating from an existing ESPHome Component (ble_adv_controller, lampsmart_pro_light, ...):
+* If no `encoding` is provided (`lampsmart_pro_light` config), then it means the codec is `lampsmart_pro_v2`
+* If no `index` is provided in your config, then is it 0.
+* If you have not defined any `forced_id` in your configuration, then it means it was extracted from the `name` parameter of the config using a hash. You can extract the corresponding `forced_id` using this [conversion page](https://nicoiit.github.io/esphome_hash.html).
+* In case of `ZhiJia` or `ZhiGuang` base encoder, you may need to reverse the `Foced Id` to have it work:
+```
+0xABCD => 0xCDAB
+0xABCDEF => 0xEFCDAB
+0xABCDEF12 => 0x12EFCDAB
+```
+
+Anyway there is no guarantee this would work, I advise to use either the Pairing Flow or the Duplicate Flow in case it is not working.
+
+## Step 3.2c: Pairing Flow
+There is no miracle here: if you do not know what App to select in the list, then you should not be there...
+If you are sure that the selected App can control your device, but the pairing failed, please ensure you are following the Pairing procedure properly and retry.
+If it still does not work then it is probably a Bluetooth Range issue:
+* First of all please recheck Step 1.3.
+* You can check it with the dedicated [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-Bluetooth-Range-of-a-ble_adv_proxy) in case using a ble_adv_proxy.
+
+# Step 4: Issues after integration creation
+From there the relevant configuration was detected and the integration was created. Please note that if you created your integration without managing to make the light blink at validation time it means you answered `yes` to the question `Did the light blink?` whereas it was not the case: I cannot do anything for you, I am not a psychiatrist.
+
+In case you want to modify the configuration then follow the configuration guide (TODO).
+
+### 4.1. When I perform changes very fast on the light or fan, sometimes the command is not taken into account
+Some devices are not available to receive commands while they are still processing one. You can increase the 'Minimum Duration' in between 2 commands in the 'Technical' part of the configuration to be sure we will wait this delay before sending new commands to the Device.
+
+### 4.2. When I change the color of my Cold / Warm White light from COLD to WARM in HA, it results in the reversed action on the device
+The issue is not understood, but there is an option to fix it: modify the entity parameters and check the box "Reverse Cold / Warm"
+
+### 4.3. When I switch OFF my entity, the device fully resets its state to the default and is then not aligned with HA state when I switch it back ON (color, brightness, fan direction, ...)
+You can force the re send of the HA state when the entity is switched ON: modify the entity parameters and check the box "Force (...) refresh when switched ON".
+
+Please note this will send several distinct commands very fast when the entity is switched ON: depending on your device it may be too fast, see 4.1.
+
+Please also note some Fan does not support the re send of the same state for oscillation or direction (act as _toggle_) resulting in direction / oscillation changed on each 'switch ON' if those options are activated: this is the main reason why those options are not activated by default. If your Fan does not support it there is nothing I can do for you, simply do not use it.
+
+### 4.4. Why should I choose / test different configs while the Phone Application does not need to do so but manages to make it work?
+We could indeed broadcast ALL possible messages from all configs as what is done by Phone applications, but it is useless as only ONE effectively controls the device. The goal here is to be smarter than Phone apps and:
+* avoid polluting the bluetooth network with hundreds of useless messages
+* improve the response time by emitting immediately the message that will work instead of emitting 3 or 4 useless ones before
+
+### 4.5. I have several ble_adv_proxy / bluetooth adapters but I am forced to choose one and only one for my device, why I cannot use ALL?
+First of all it is only a matter of choosing the best adapter at config time, so not a big deal. This is done for those reasons:
+* Same as 4.4: we optimize a maximum the bluetooth network and we try to avoid polluting it with useless messages.
+* The synchronization in between the Phone App / Physical remote and the HA State is done by listening to the messages emitted, so to keep them in sync we have to be sure those messages are listened by BOTH the bluetooth adapter and the device, and this is most ensured when only one bluetooth adapter is considered, and if possible when it is near the device (in the same room at least).
+* The device may be reached by several commands coming from several adapters and may act in a stupid may, as for instance considering 2 ON commands coming from different places are in fact a first ON/OFF toggle followed by another ON/OFF toggle from another controller (and then accepted) and then resulting in ON then immediate OFF...
+
+### 4.6. But I have a _smart_ setup and I _need_ several adapters for an integration
+First of all, this is a **BAD** idea, there is no point in doing so without drawbacks as highlighted in 4.4 and 4.5. But if you think it is the best configuration for you, who am I to prevent you from doing it... You can select several adapters in the `Technical Parameters` section of the setup.
+
+Still in this case:
+* no help will be provided
+* no `Bug Report` will be accepted
+* no `Feature request` such as 'I am still forced to select one adapter at config time, please let me select more' will be accepted
+
+### 4.7. When I perform a change on HA, it is not taken into account by the phone app
+Well the main issue here is that those devices are never sending anything to any controller: they are just listening to commands. The consequence is that each individual controller is controlling the device in a standalone way (the remote does not update the Phone App state for instance).
+
+Still, this HA component is smarter than other controllers and able to listen to commands sent from the Phone App, or from the Remote if it is linked, and update its state accordingly.
+
+### 4.8. This integration is causing issues with other Bluetooth / BLE integrations
+Well ... Sh*** happens ... Only one has been [reported](https://github.com/NicoIIT/ha-ble-adv/discussions/69) so far (and without confirmation it is effectively the problem).
+
+Still when using the very low level interfaces of the Host Bluetooth Stack there could be bad interactions with other components using the Bluetooth Stack. Unfortunately nothing can be done to correct this as there is no other way to have it work, so if you face such issues I would advise NOT to use the Bluetooth Stack of the Host but to use a `ble_adv_proxy` as Bluetooth Adapter, this will guarantee there is no such bad interactions.
