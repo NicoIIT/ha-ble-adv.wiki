@@ -91,7 +91,7 @@ If it still does not work then it is probably a Bluetooth Range issue:
 # Step 4: Issues after integration creation
 From there the relevant configuration was detected and the integration was created. Please note that if you created your integration without managing to make the light blink at validation time it means you answered `yes` to the question `Did the light blink?` whereas it was not the case: I cannot do anything for you, I am not a psychiatrist.
 
-In case you want to modify the configuration then follow the configuration guide (TODO).
+In case you want to modify the configuration then follow the [configuration guide](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#options-for-each-integration).
 
 ### 4.1. When I perform changes very fast on the light or fan, sometimes the command is not taken into account
 Some devices are not available to receive commands while they are still processing one. You can increase the 'Minimum Duration' in between 2 commands in the 'Technical' part of the configuration to be sure we will wait this delay before sending new commands to the Device.
