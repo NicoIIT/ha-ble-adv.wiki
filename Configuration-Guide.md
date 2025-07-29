@@ -3,7 +3,7 @@ A small guide to detail all options:
 * Options at each integration level
 
 # Global Options
-Those options can be defined in the [HA yaml configuration](https://www.home-assistant.io/docs/configuration/):
+Those options can be defined in the [HA Configuration.yaml](https://www.home-assistant.io/docs/configuration/):
 ```
 ble_adv:
 # No options for now
@@ -18,7 +18,7 @@ logger:
 # Options for each integration
 Those options can be defined during the initial configuration flow, or after the integration creation using the `Reconfigure` flow:
 
-1. Go to the BLE ADV Integration page: Settings -> Devices & Services -> Bluetooth Low Energy Advertising Controlled Devices
+1. Go to the BLE ADV Integration page: `my.home-assistant` [shortcut](https://my.home-assistant.io/redirect/integration/?domain=ble_adv) OR Settings -> Devices & Services -> Bluetooth Low Energy Advertising Controlled Devices
 2. Click on the 3 dots at the end of the integration you want to modify and select option 'Reconfigure'.
 
 You will be prompted with the following options:
