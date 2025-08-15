@@ -5,14 +5,33 @@ A small guide to detail all options:
 # Global Options
 Those options can be defined in the [HA Configuration.yaml](https://www.home-assistant.io/docs/configuration/):
 ```
+# For a STANDARD use, there is NO NEED to define ANY option. Still you can optimize your BLE network for your needs
 ble_adv:
-# No options for now
+  # ignored_duration indicates how many milliseconds we ignore duplicated ADVs emitted by other controllers (remote/
+  # ignored_duration: 20000
+
+  # ignored_cids indicates a list of Company IDs to be ignored, as defined in Bluetooth Standard.
+  # By default it contains all "Google LLC" and "Apple Inc." IDs to avoid catching all useless Phone BLE Advertising
+  # ignored_cids: [0xFEF3, 0xFEF4]
+
+  # ignored_macs contains the list of MAC addresses to be ignored if they emit BLE Advertising
+  # It mainly allows to avoid polluting DEBUG logs when activated, and avoid transactions in between ESP Proxy and HA
+  # You can include there the MAC of your other Bluetooth devices, if they are FIXED, including the ones of the adapters (HCI and ble_adv_proxy)
+  # ignored_macs: ['24:DC:C3:C2:15:DE', '48:45:20:37:67:BF']
 
 # Activating the debug logs for this component:
 logger:
   default: info
   logs:
     custom_components.ble_adv: debug
+
+# Avoid streaming warning in recorder while using ble_adv_proxy
+# 2025-08-15 15:03:33.559 WARNING (Recorder) [homeassistant.components.recorder.table_managers.event_data] Event is not JSON serializable: (...)
+# If I have time one day I will open an issue to HA Core for this...
+recorder:
+  exclude:
+    event_types:
+      - call_service
 ```
 
 # Options for each integration
