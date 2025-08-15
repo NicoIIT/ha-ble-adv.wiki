@@ -134,3 +134,15 @@ Still, this HA component is smarter than other controllers and able to listen to
 Well ... Sh*** happens ... Only one has been [reported](https://github.com/NicoIIT/ha-ble-adv/discussions/69) so far (and without confirmation it is effectively the problem).
 
 Still when using the very low level interfaces of the Host Bluetooth Stack there could be bad interactions with other components using the Bluetooth Stack. Unfortunately nothing can be done to correct this as there is no other way to have it work, so if you face such issues I would advise NOT to use the Bluetooth Stack of the Host but to use a `ble_adv_proxy` as Bluetooth Adapter, this will guarantee there is no such bad interactions.
+
+### 4.9. The Recorder is streaming WARNINGs in HA logs when ADVs are published to ble_adv_proxy
+Such as those ones:
+```
+2025-08-15 15:03:33.559 WARNING (Recorder) [homeassistant.components.recorder.table_managers.event_data] Event is not JSON serializable: <Event call_service[L]: domain=esphome, service=esp_leds_proxy_adv_svc_v1, service_data=raw=0201191b03f0082080e272121f806573f80d72d6c6cf073cf5e415f023c870, duration=20, repeat=5, ignored_advs=['0201191b03f0082080e272121f806573f80d72d6c6cf073cf5e415f023c870'], ignored_duration=150>: Dict key must a type serializable with OPT_NON_STR_KEYS
+2025-08-15 15:03:33.559 WARNING (Recorder) [homeassistant.components.recorder.table_managers.event_data] Event is not JSON serializable: <Event call_service[L]: domain=esphome, service=esp_leds_proxy_adv_svc_v1, service_data=raw=0201191b03f0082080e272121f806573f80d72d6c6cf073cf5e415f023c870, duration=20, repeat=5, ignored_advs=['0201191b03f0082080e272121f806573f80d72d6c6cf073cf5e415f023c870'], ignored_duration=150>: Dict key must a type serializable with OPT_NON_STR_KEYS
+2025-08-15 15:03:33.585 WARNING (Recorder) [homeassistant.components.recorder.table_managers.event_data] Event is not JSON serializable: <Event call_service[L]: domain=esphome, service=esp_leds_proxy_adv_svc_v1, service_data=raw=0201191b03f0082080e272121f806573f80d72d6c6cf073cf5e415f023c870, duration=20, repeat=5, ignored_advs=['0201191b03f0082080e272121f806573f80d72d6c6cf073cf5e415f023c870'], ignored_duration=150>: Dict key must a type serializable with OPT_NON_STR_KEYS
+```
+
+Someone needs to open HA Core an issue for this...
+
+In the meanwhile you can get rid of them by avoiding logging those calls in the recorder, see the [main Configuration](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#global-options) for that.
