@@ -7,17 +7,29 @@ Those options can be defined in the [HA Configuration.yaml](https://www.home-ass
 ```
 # For a STANDARD use, there is NO NEED to define ANY option. Still you can optimize your BLE network for your needs
 ble_adv:
-  # ignored_duration indicates how many milliseconds we ignore duplicated ADVs emitted by other controllers (remote/
-  # ignored_duration: 20000
+  # ignored_duration indicates how many milliseconds we ignore duplicated ADVs emitted by Bluetooth Devices
+  # the higher it is the more it decreases the useless DEBUG logs, but the more you can miss useful ones...
+  # ignored_duration: 60000
 
   # ignored_cids indicates a list of Company IDs to be ignored, as defined in Bluetooth Standard.
   # By default it contains all "Google LLC" and "Apple Inc." IDs to avoid catching all useless Phone BLE Advertising
+  # it is better to use the ignored_macs if possible, but with some devices using random MAC it is not possible.
   # ignored_cids: [0xFEF3, 0xFEF4]
 
   # ignored_macs contains the list of MAC addresses to be ignored if they emit BLE Advertising
   # It mainly allows to avoid polluting DEBUG logs when activated, and avoid transactions in between ESP Proxy and HA
-  # You can include there the MAC of your other Bluetooth devices, if they are FIXED, including the ones of the adapters (HCI and ble_adv_proxy)
+  # You can include there the MAC of your other Bluetooth devices, if they are FIXED, 
+  # including the ones of the adapters (HCI and ble_adv_proxy)
   # ignored_macs: ['24:DC:C3:C2:15:DE', '48:45:20:37:67:BF']
+
+  # ignored_adapters contains the list of adapters to be fully ignored by the integration: 
+  # any adapter which name starts with one of the elements of the list is ignored
+  # For example if you have a `ble_adv_proxy` and that you want to get ride of the errors produced
+  # by the unstable Bluetooth Stack of the host, then you can ignore all those adapters that all start with 'hci':
+  # ignored_adapters: ['hci']
+  # If you want to ignore only one problematic adapter, just specify its full name:
+  # ignored_adapters: ['hci/48:45:20:37:67:BF']
+  
 
 # Activating the debug logs for this component:
 logger:
