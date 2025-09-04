@@ -26,11 +26,9 @@ If your base HA install does not follow those requirements then you cannot use t
 ## Step 1.2b: Using a `ble_adv_proxy`
 This requires to have an ESP32 and install on it a `ble_adv_proxy`. Please be sure you managed to create a `ble_adv_proxy` following the dedicated [doc](https://github.com/NicoIIT/esphome-ble_adv_proxy?tab=readme-ov-file#esphome-custom-component-ble_adv_proxy), and that you linked it to your Home Assistant.
 
-TODO: Create an helper page on how to activate Debug Logs in Home Assistant.
-
-With `ble_adv` added to your HA yaml configuration, you should see the following log a few seconds after HA start (if your ESPHome device is named `esp-proxy`):
+You should see the following log a few seconds after HA start (if your ESPHome device is named `esp-proxy`):
 ```
-2025-07-26 13:39:38.055 INFO (MainThread) [custom_components.ble_adv.adapters] [esp-proxy] ESPHome ble_adv_proxy connected: esp-proxy
+2025-07-26 13:39:38.055 INFO (MainThread) [custom_components.ble_adv.adapters] [esp-proxy] Connected
 ```
 
 If it is not the case then there is an issue in between HA and your ESPHome device, please check ESPHome doc to ensure your component is linked to HA.
