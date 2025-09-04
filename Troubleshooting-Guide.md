@@ -47,7 +47,9 @@ This is the step concerning the installation of the component using HACS. Nobody
 This is the step where you try to discover or manually enter configuration(s) of your device.
 
 ## Step 3.1: Adapter Discovery
-If no adapter is found, please recheck step 1.2.
+If no adapter is found you have a problem in your setup, please recheck step 1.2.
+
+If you still need some help then open a 'Config Flow Discovery' Issue, you can download the mandatory Diagnostic Dump in `Tools and Helpers-> Diagnostic Dump`
 
 ## Step 3.2: Device Discovery and validation
 Please check the relevant step either 3.2a or 3.2b or 3.2c
