@@ -24,6 +24,8 @@ If your base HA install does not follow those requirements then you cannot use t
 ## Step 1.2b: Using a `ble_adv_proxy`
 This requires to have an ESP32 and install on it a `ble_adv_proxy`. Please be sure you managed to create a `ble_adv_proxy` following the dedicated [doc](https://github.com/NicoIIT/esphome-ble_adv_proxy?tab=readme-ov-file#esphome-custom-component-ble_adv_proxy), and that you linked it to your Home Assistant.
 
+Just for the dyslexic people let me specify a `bluetooth_proxy` is NOT a `ble_adv_proxy`: it does not support some features required for this component to work.
+
 With your ESPHome device named `esp-proxy`, you should see the following log either:
 * a few seconds after HA start if you added `ble_adv:` to your HA configuration.yaml or you created an integration already
 * when starting a config flow for the first time
@@ -131,7 +133,7 @@ Still, this HA component is smarter than other controllers and able to listen to
 ### 4.8. This integration is causing issues with other Bluetooth / BLE integrations
 Well ... Sh*** happens ... Only one has been [reported](https://github.com/NicoIIT/ha-ble-adv/discussions/69) so far (and without confirmation it is effectively the problem).
 
-Still when using the very low level interfaces of the Host Bluetooth Stack there could be bad interactions with other components using the Bluetooth Stack. Unfortunately nothing can be done to correct this as there is no other way to have it work, so if you face such issues I would advise NOT to use the Bluetooth Stack of the Host but to use a `ble_adv_proxy` as Bluetooth Adapter, this will guarantee there is no such bad interactions.
+Still when using the very low level interfaces of the Host Bluetooth Stack there could be bad interactions with other components using the Bluetooth Stack. Unfortunately nothing can be done to correct this as there is no other way to have it work, so if you face such issues I would advise NOT to use the Bluetooth Stack of the Host(and even fully deactivate it, see 4.10) but to use a `ble_adv_proxy` as Bluetooth Adapter, this will guarantee there is no such bad interactions.
 
 ### 4.9. The Recorder is streaming WARNINGs in HA logs when ADVs are published to ble_adv_proxy
 Such as those ones:
@@ -144,3 +146,8 @@ Such as those ones:
 Someone needs to open HA Core an issue for this...
 
 In the meanwhile you can get rid of them by avoiding logging those calls in the recorder, see the [main Configuration](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#global-options) for that.
+
+### 4.10. My Bluetooth hci adapters are logging warnings and errors while I am not using them (I have a proxy)
+The Bluetooth adapters of the Host are sometimes very unstable and going in looping errors after a few hours / days, leading to this integration logging Warning or Errors while trying to recover them, and most of the time a reboot of the host is needed to fully recover. 
+
+If you are not using them as you have (much more stable) esp based proxy up and running, then you can simply deactivate them fully for this integration by configuration, see global option `ignored_adapters` in the [main Configuration](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#global-options).
