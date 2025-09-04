@@ -6,9 +6,7 @@ The minimum config with which this component _may_ work.
 ## Step 1.1: Supported Android Phone App
 This component is based on the protocol used by a list of Supported Android Phone Apps. You MUST be able to control your device with one of those App, or at least be sure the device provider specifies that one of those Supported Phone App can control your device.
 
-If it is not the case, but you are __SURE__ a Phone App using BLE Advertising is controlling your device, you can request for the [Support of this new App](https://github.com/NicoIIT/ha-ble-adv/issues/new?template=new_app.yml), but this is a very complex and time consuming step for both you and me, so be sure you really want to do so and be ready to spend a lot of time in testing and debugging.
-
-TODO: Create an helper page to help user to know if an App is using BLE Advertising.
+If it is not the case, but you are __SURE__ a Phone App using BLE Advertising is controlling your device (doc to check a remote [here](https://github.com/NicoIIT/ha-ble-adv/wiki/How-to-know-if-my-Physical-Remote-is-using-BLE-Advertising-to-control-my-device), but it is the same for a Phone App), you can request for the [Support of this new App](https://github.com/NicoIIT/ha-ble-adv/issues/new?template=new_app.yml), but this is a very complex and time consuming step for both you and me, so be sure you really want to do so and be ready to spend a lot of time in testing and debugging.
 
 ## Step 1.2: Bluetooth Adapter
 You can use 2 types of Bluetooth Adapter, depending if your Host is supporting it or not.
@@ -26,7 +24,9 @@ If your base HA install does not follow those requirements then you cannot use t
 ## Step 1.2b: Using a `ble_adv_proxy`
 This requires to have an ESP32 and install on it a `ble_adv_proxy`. Please be sure you managed to create a `ble_adv_proxy` following the dedicated [doc](https://github.com/NicoIIT/esphome-ble_adv_proxy?tab=readme-ov-file#esphome-custom-component-ble_adv_proxy), and that you linked it to your Home Assistant.
 
-You should see the following log a few seconds after HA start (if your ESPHome device is named `esp-proxy`):
+With your ESPHome device named `esp-proxy`, you should see the following log either:
+* a few seconds after HA start if you added `ble_adv:` to your HA configuration.yaml or you created an integration already
+* when starting a config flow for the first time
 ```
 2025-07-26 13:39:38.055 INFO (MainThread) [custom_components.ble_adv.adapters] [esp-proxy] Connected
 ```
