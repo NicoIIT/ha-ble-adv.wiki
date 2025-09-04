@@ -1,6 +1,6 @@
-Well mainly because you have not read properly the guidelines, the docs or you were simply lazy.
+Well mainly because you have not read properly the guidelines, the docs or you were simply lazy filling the Issue, and the maintainer has no time to loose with people that either have not even tried to find the answer to their question in the docs, or that think the guidelines are not applying to them because they think they deserve it.
 
-Let's go more into details!
+But let's go more into details!
 
 # Rejection Reasons
 
@@ -9,8 +9,10 @@ You have the [choice](https://github.com/NicoIIT/ha-ble-adv/issues/new/choose) i
 
 **Maintainer Annoyed** Level: :imp::imp:
 
-## Rejection Reason 2: Issue already existing
+## Rejection Reason 2: Issue already existing or Mixed
 Another Issue is already existing for the same problem (opened or closed) and you should have checked them before opening a new issue.
+
+Another problem is to have several Issues mixed in One: this is unclear.
 
 **Maintainer Annoyed** Level: :imp:
 
@@ -22,7 +24,7 @@ The issue you have already has an answer in the docs so you have not read carefu
 
 
 ## Rejection Reason 4: Mandatory Info missing
-Each template has a list of mandatory info needed for the maintainer to be able to understand your problem and help you. The maintainer is not requesting info just by sadistic pleasure: the info requested is always the minimum needed. Further info could be requested afterwards such as `btmon` logs, depending on the issue type, but without those preliminary info no investigation is possible: it is useless to open an issue without them.
+Each template has a list of mandatory info needed for the maintainer to be able to understand your problem and help you. The maintainer is not requesting info just by sadistic pleasure: the info requested is always the minimum needed. Further info could be requested afterwards such as more technical system logs, depending on the issue type, but without those preliminary info no investigation is possible: it is useless to open an issue without them.
 
 **Maintainer Annoyed** Level: :imp::imp::imp:
 
@@ -43,7 +45,7 @@ You opened an issue, the maintainer replied (usually very fast) requesting some 
 
 
 ## Rejection Reason 7: Disrespect
-The maintainer is working hard to provide you with a FREE software of very good quality. As a client of this software the maintainer asks you to show a minimum of respect. Just put yourself in the shoes of the maintainer: you spent months working on free software for the community and you have a guy coming with just one sentence 'your software does not work' or 'I do not manage to have it work because of you'.
+The maintainer is working hard to provide you with a FREE software of very good quality. As a client of this software the maintainer asks you to show a minimum of respect. Just put yourself in the shoes of the maintainer: you spent months working on free software for the community and you have a guy coming with just one sentence 'your software does not work' (or equivalent) or 'I do not manage to have it work because of you'.
 
 Another lack of respect is to add a comment to an issue that was rejected by the maintainer (and then closed), trying to justify yourself.
 
@@ -58,6 +60,6 @@ You are simply lying saying you carefully read the docs. In some places of the d
 
 
 # And after that
-Do not argue, the maintainer is always right: trying to justify whatever in the closed issue is a Lack of Respect!
+Do not argue, the maintainer is always right: trying to justify whatever in the closed issue is a Lack of Respect! This includes the false apologies like 'I am sorry **but**...'.
 
-If you think your Issue is still relevant than you can open another issue for your problem and if it is properly filled the maintainer will handle it. If you fail a second time to fill a proper issue then the maintainer will NOT be happy at all and depending on the accumulated 'Annoyed level', you may be banned.
+If you think your Issue is still relevant then you can open another issue for your problem and if it is properly filled the maintainer will handle it. If you fail a second time to fill a proper issue then the maintainer will NOT be happy at all and depending on the accumulated 'Annoyed level', you may be banned.
