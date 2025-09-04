@@ -45,6 +45,8 @@ You opened an issue, the maintainer replied (usually very fast) requesting some 
 ## Rejection Reason 7: Disrespect
 The maintainer is working hard to provide you with a FREE software of very good quality. As a client of this software the maintainer asks you to show a minimum of respect. Just put yourself in the shoes of the maintainer: you spent months working on free software for the community and you have a guy coming with just one sentence 'your software does not work' or 'I do not manage to have it work because of you'.
 
+Another lack of respect is to add a comment to an issue that was rejected by the maintainer (and then closed), trying to justify yourself.
+
 **Maintainer Annoyed** Level: :imp::imp::imp::imp::imp:
 
 
@@ -56,4 +58,6 @@ You are simply lying saying you carefully read the docs. In some places of the d
 
 
 # And after that
-Well you can open another issue for your problem and if it is properly filled the maintainer will handle it. If you fail a second time to fill a proper issue then the maintainer will NOT be happy at all and depending on the accumulated 'Annoyed level', you may be banned.
+Do not argue, the maintainer is always right: trying to justify whatever in the closed issue is a Lack of Respect!
+
+If you think your Issue is still relevant than you can open another issue for your problem and if it is properly filled the maintainer will handle it. If you fail a second time to fill a proper issue then the maintainer will NOT be happy at all and depending on the accumulated 'Annoyed level', you may be banned.
