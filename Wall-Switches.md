@@ -23,12 +23,35 @@ I will not detail here the 2 first solutions, it is just a matter of synchronizi
 # Using a unique Smart Switch NOT cutting the power supply of the device
 Yeah, yeah, yeah, I am earing you scream to hell: "The switch should work even if HA is down!" and it is not the case using this kind of solution. Fine. But you still have a remote so you still have a solution in case HA is down, and if you tell me you never use your remote, then it means you have no Fan, no light Brightness / color (or you do not use them) and then yes, this kind of solution is not done for you, check the next ones.
 
+In order to cover most needs and have a highly customizable solution, an helper [Blueprint](https://github.com/NicoIIT/ha-blueprints/blob/main/switch_multi_fixed_restored_scene.yaml) has been developed. It is based on 2 Optional parts (at least one should be defined still...):
+* A fixed [scene](https://www.home-assistant.io/docs/scene/) defining the entities and their state to be setup on Switch ON, with then always the same values.
+* A list of "Restored Entities" which state will be captured in an internal dynamic Scene at Switch OFF, and then restored at Switch ON
+
+WARN: as per those definition, the "Fixed Scene" and the "Restored Entities" cannot use common Entities...
+
+In order to define the Fixed Scene, you can use the [Scene Editor](https://www.home-assistant.io/docs/scene/editor/) to start with, but I recommend to finish in yaml directly as the UI can be tricky to use and produces lots of Garbage...
+
+In the details, the automation is triggered when the wall switch is pressed / toggled and processes as such:
+* If at least one entity part of the "Fixed Scene" OR "Restored Entities" is ON:
+   * We consider this is a global "Switch OFF" action
+   * The state of the "Restored Entities" is saved in an internal dynamic `scene`
+   * All entities are switched OFF
+* Else (all entities part of the "Fixed Scene" and "Restored Entities" are OFF):
+   * We consider this is a global "Switch ON" action
+   * The "Fixed Scene" is applied
+   * All "Restored Entities" are restored as they were at last switch OFF thanks to the internal dynamic scene
+
+Side Notes:
+* you can define entities with a state OFF in the Fixed Scene so that they are taken into account in the "Switch OFF" case, but always OFF on Switch ON.
+* the internal dynamic scene will be lost at HA Restart / Scenes Reload so on next switch ON after a HA restart the "Restored Entities" will not be restored. Another solution only based on ON/OFF state is covered by this [Blueprint](https://github.com/NicoIIT/ha-blueprints/blob/main/switch_multi_restore.yaml).
+
+Note that if you just want t
 ## Predefined Scene at switch ON
 The simplest solution by far, consisting in having the device entities always all switched OFF if at least one is ON, and started as a predefined scene if they are all OFF.
 
 1. Define a fixed [scene](https://www.home-assistant.io/docs/scene/) with the state of your entities as you want them to be at switch ON
 
-    I advise to use the [Scene Editor](https://www.home-assistant.io/docs/scene/editor/), it is very to use.
+    
 
 2. Define an automation triggered when the wall switch is pressed / toggled:
 
