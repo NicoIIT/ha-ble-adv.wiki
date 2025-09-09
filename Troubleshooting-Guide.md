@@ -153,3 +153,14 @@ In the meanwhile you can get rid of them by avoiding logging those calls in the 
 The Bluetooth adapters of the Host are sometimes very unstable and going in looping errors after a few hours / days, leading to this integration logging Warning or Errors while trying to recover them, and most of the time a reboot of the host is needed to fully recover. 
 
 If you are not using them as you have (much more stable) esp based proxy up and running, then you can simply deactivate them fully for this integration by configuration, see global option `ignored_adapters` in the [main Configuration](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#global-options).
+
+### 4.11. I do not like the Fan / Light UI, what can I do ?
+The Fan and Light UIs are the standard ones for HA and are automatically adapted by the HA Front-end to the options of the entities **with no possibility for this integration to modify this behavior**, in particular:
+* The Fan Speed choice for a 3 levels fan is a list of 4 Buttons
+* The Fan Speed choice for a 6 levels fan is a (0-100) Slider
+* The CWW Light is presented with 2 sliders (one for Brightness, one for Color) and not with a Circle
+
+Those are the standard default UIs implemented by HA with base Entities, but HA provides dashboards with a very high level of possible customization, in particular you can build Custom Cards to interact with an entity if you are not happy with the default one. This is out of scope of this integration, but you can find an example [here](https://gist.github.com/NicoIIT/6e6ce6b7a23670ecb1b6b1f356b1b1bc).
+
+### 4.12. Working with a Wall Switch
+If you want a Wall Switch to control your Fan / Light, you may face major issues, and as the topic is quite complex a [dedicated wiki](https://github.com/NicoIIT/ha-ble-adv/wiki/Wall-Switches) is available.
