@@ -90,6 +90,19 @@ If it still does not work then it is probably a Bluetooth Range issue:
 * First of all please recheck Step 1.3.
 * You can check it with the dedicated [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-Bluetooth-Range-of-a-ble_adv_proxy) in case using a ble_adv_proxy.
 
+## Step 3.3: Device unique_id
+The software is built ensuring an integration is not emitting the same command than another integration. As a consequence if one try to add an integration with the same (codec/id/index) parameters than another existing one, then it is rejected with the error:
+```
+A device with the same (codec / id / index) is already configured.
+```
+So if you faced this issue, first delete the previous integration using those parameters before creating a new one. 
+
+If no existing integration exists with the same parameters then it means it is a cache issue and a restart of Home Assistant will solve the issue.
+
+If you voluntarily have 2 different devices using the same parameters (and then controlled by the same Phone App panel) then you should use the same Home Assistant integration to control them. In case you want to control them by different Bluetooth Adapter then you can select several Bluetooth Adapters in the Technical Parameters even if it is STRONGLY DISCOURAGED (see 4.5 / 4.6)
+
+Finally you may try to Duplicate the config of the MASTER Panel of a phone app allowing to control several device at once, which is not supported for the Duplicate Flow: use ONLY the panel allowing the exclusive control of the device.
+
 # Step 4: Issues after integration creation
 From there the relevant configuration was detected and the integration was created. Please note that if you created your integration without managing to make the light blink at validation time it means you answered `yes` to the question `Did the light blink?` whereas it was not the case: I cannot do anything for you, I am not a psychiatrist.
 
