@@ -123,13 +123,13 @@ Please also note some Fan does not support the re send of the same state for osc
 
 ### 4.4. Why should I choose / test different configs while the Phone Application does not need to do so but manages to make it work?
 We could indeed broadcast ALL possible messages from all configs as what is done by Phone applications, but it is useless as only ONE effectively controls the device. The goal here is to be smarter than Phone apps and:
-* avoid polluting the bluetooth network with hundreds of useless messages
+* avoid polluting the Bluetooth network with hundreds of useless messages
 * improve the response time by emitting immediately the message that will work instead of emitting 3 or 4 useless ones before
 
-### 4.5. I have several ble_adv_proxy / bluetooth adapters but I am forced to choose one and only one for my device, why I cannot use ALL?
+### 4.5. I have several 'ble_adv_proxy' / Bluetooth adapters but I am forced to choose one and only one for my device, why I cannot use ALL?
 First of all it is only a matter of choosing the best adapter at config time, so not a big deal. This is done for those reasons:
-* Same as 4.4: we optimize a maximum the bluetooth network and we try to avoid polluting it with useless messages.
-* The synchronization in between the Phone App / Physical remote and the HA State is done by listening to the messages emitted, so to keep them in sync we have to be sure those messages are listened by BOTH the bluetooth adapter and the device, and this is most ensured when only one bluetooth adapter is considered, and if possible when it is near the device (in the same room at least).
+* Same as 4.4: we optimize a maximum the Bluetooth network and we try to avoid polluting it with useless messages.
+* The synchronization in between the Phone App / Physical remote and the HA State is done by listening to the messages emitted, so to keep them in sync we have to be sure those messages are listened by BOTH the Bluetooth adapter and the device, and this is most ensured when only one Bluetooth adapter is considered, and if possible when it is near the device (in the same room at least).
 * The device may be reached by several commands coming from several adapters and may act in a stupid may, as for instance considering 2 ON commands coming from different places are in fact a first ON/OFF toggle followed by another ON/OFF toggle from another controller (and then accepted) and then resulting in ON then immediate OFF...
 
 ### 4.6. But I have a _smart_ setup and I _need_ several adapters for an integration
@@ -177,3 +177,12 @@ Those are the standard default UIs implemented by HA with base Entities, but HA 
 
 ### 4.12. Working with a Wall Switch
 If you want a Wall Switch to control your Fan / Light, you may face major issues, and as the topic is quite complex a [dedicated wiki](https://github.com/NicoIIT/ha-ble-adv/wiki/Wall-Switches) is available.
+
+### 4.13. Coping with de-synchronized states
+Your install may have frequent de-synchronization in between the HA entities state and the effective Device state. This can be due to:
+* An external controller not configured as 'supplementary controller' (see Configuration Guide) and whose actions are then not taken into account by HA
+* A wall switch cutting the power supply of the Device (not recommended), leading to device HA entities not synchronized when this switch is used
+
+It is recommended to correct those problems in order to always have HA entities state aligned with physical Device state. 
+
+If it is not possible (or you do not want to put it in place) you may face issues as HA would not send commands if it detects there is nothing to be done, for instance it will not send the command to switch OFF if the HA entity state is already OFF. This is done in order to optimize the commands sent and have the device react faster by processing only the commands it needs. Still if you want to bypass this optimization you can change this in the [Technical Parameters](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#technical-parameters) with the 'Force Send' option.
