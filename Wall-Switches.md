@@ -45,34 +45,15 @@ Side Notes:
 * you can define entities with a state OFF in the Fixed Scene so that they are taken into account in the "Switch OFF" case, but always OFF on Switch ON.
 * the internal dynamic scene will be lost at HA Restart / Scenes Reload so on next switch ON after a HA restart the "Restored Entities" will not be restored. Another solution only based on ON/OFF state is covered by this [Blueprint](https://github.com/NicoIIT/ha-blueprints/blob/main/switch_multi_restore.yaml).
 
-# Using a unique Smart Switch cutting the power supply of the device
-This kind of solution is from far the more complex to put in place, it is not perfect, but it answers the need of "The switch should work even if HA is down!". I personally discourage it given its complexity and its drawbacks and then I will not provide any further help than what follows, in particular no example of automation nor Blueprint.
+## Using a unique Smart Switch cutting the power supply of the device
+This kind of solution is from far the more complex to put in place, it is not perfect, but it answers the need of "The switch should work even if HA is down!". I personally discourage it given its complexity and its drawbacks.
 
-So how to do that? Well the drawbacks of cutting the power supply of the device have been listed in the chapter "Using a standard wall switch", let's see if we can mitigate them thanks to the fact the wall switch is smart.
+So how to do that? Well the drawbacks of cutting the power supply of the device have been listed in the chapter "Using a standard wall switch", we can mitigate them thanks to the fact the wall switch is smart.
 
 Still there will ALWAYS be some drawbacks at switch ON (whatever the solution chosen) when the device is powered ON:
 * It needs some time to start, maybe 1 or 2 seconds, and during this elapsed it CANNOT receive commands
 * It will always start with a default state, usually Main Light 100% Brightness with neutral White, and then even if you re send commands quickly to change this afterwards you will always see this default state first, and it could look like a flash at night.
 
-The idea is globally the same than with a smart device not cutting the power supply of the device, but more complex to put in place... 
+The idea is globally the same than with a smart device not cutting the power supply of the device, but more complex to put in place with automation allowing to synchronize states / save states / act on any device entity state change (need release v1.2.9 minimum) ... 
 
-Moreover the "Fixed Scene" and "Restored Entities" can only contain the entities defined by the Device.
-
-1. Define an automation triggered when the wall switch is switched OFF:
-    * All "Restored Entities" states are saved in an internal dynamic Scene
-    * All device entities are switched OFF, in order to align the HA state with the effective state
-
-2. Define an automation triggered when the wall switch is switched ON:
-    * Wait 1s or 2s (so that the device can start)
-    * turn_on the "Fixed Scene"
-    * turn_on the internal dynamic scene
-
-3. Define an automation to workaround the fact the remote / the HA UI cannot work:
-
-    The Remote needs to be synchronized with HA, else this will not work for the Remote.
-
-    When the remote (or the HA UI) is used while the Wall Switch is OFF, it still updates HA entities state and then we can do something. The proposed solution is far from being perfect but it is better than nothing...
-
-    If the Wall Switch is OFF and one of the entities is switched ON, then:
-    * Switch OFF the entity that was switched ON (else the next step will not do what it is supposed to do)
-    * Switch ON the wall switch: it will trigger automation (3) and reset the entities to the fixed / restored scenes!
+An example Blueprint is available [here](https://github.com/NicoIIT/ha-blueprints/blob/main/switch_ble_adv_with_power_cut.yaml), well documented, it _should_ work but it has not been tested with a real switch effectively cutting the power supply of a Device.
