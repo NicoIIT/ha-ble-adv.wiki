@@ -57,3 +57,5 @@ Still there will ALWAYS be some drawbacks at switch ON (whatever the solution ch
 The idea is globally the same than with a smart device not cutting the power supply of the device, but more complex to put in place with automation allowing to synchronize states / save states / act on any device entity state change (need release v1.2.9 minimum) ... 
 
 An example Blueprint is available [here](https://github.com/NicoIIT/ha-blueprints/blob/main/switch_ble_adv_with_power_cut.yaml), well documented, it _should_ work but it has not been tested with a real switch effectively cutting the power supply of a Device.
+
+It may be needed to setup the Technical Parameter `Force Send` to True for the Device to have it properly resend up to date commands on Switch ON, see [Configuration Guide](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#technical-parameters).
