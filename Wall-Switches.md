@@ -147,6 +147,8 @@ With Possible Scene in scene.yaml:
   entities:
     light.my_device_main_light:
       state: 'on'
+    light.my_device_second_light:
+      state: 'off'
   metadata: {}
 
 ```
