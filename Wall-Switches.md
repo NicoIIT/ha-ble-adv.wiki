@@ -71,7 +71,9 @@ When needed by Blueprints, the `device_id` parameter is the id of the device to 
 The Device Technical Parameter `Force Send` can be recommended in some examples, see [Configuration Guide](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#technical-parameters)
 
 ## Examples for Button NOT cutting Power Supply of the Device
-The controlling wall switch is a button `button.my_button`: it is going to state "on" only while pressed. You can find info on how to transform a standard switch into a button with a basic automation by googling it.
+The controlling wall switch `button.my_button` is either:
+* a button: the `press` action triggers the automation
+* a switch used as a toggle: the change from "on" to "off" or the reverse triggers the automation
 
 Common behavior:
 * If all referenced entities are OFF, a press on the button is considered as a "Switch ON"
