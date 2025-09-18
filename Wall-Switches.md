@@ -59,3 +59,219 @@ The idea is globally the same than with a smart device not cutting the power sup
 An example Blueprint is available [here](https://github.com/NicoIIT/ha-blueprints/blob/main/switch_ble_adv_with_power_cut.yaml), well documented, it _should_ work but it has not been tested with a real switch effectively cutting the power supply of a Device.
 
 It may be needed to setup the Technical Parameter `Force Send` to True for the Device to have it properly resend up to date commands on Switch ON, see [Configuration Guide](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#technical-parameters).
+
+# Examples
+In all examples, the device `my_device` is composed of 3 entities:
+* a fan `fan.my_device_main_fan`
+* a main light `light.my_device_main_light`
+* a secondary light `light.my_device_second_light`
+
+When needed by Blueprints, the `device_id` parameter is the id of the device to be controlled, it is much more easy to find it using the Graphical UI to create Automation from a Blueprint.
+
+The Device Technical Parameter `Force Send` can be recommended in some examples, see [Configuration Guide](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#technical-parameters)
+
+## Examples for Button NOT cutting Power Supply of the Device
+The controlling wall switch is a button `button.my_button`: it is going to state "on" only while pressed. You can find info on how to transform a standard switch into a button with a basic automation by googling it.
+
+Common behavior:
+* If all referenced entities are OFF, a press on the button is considered as a "Switch ON"
+* If at least one referenced entity is ON, a press on the button is considered as a "Switch OFF"
+
+The behavior of the different examples only differs on what is restored at Switch ON.
+
+Blueprint used: [NicoIIT/switch_multi_fixed_restored_scene.yaml](https://github.com/NicoIIT/ha-blueprints/blob/main/switch_multi_fixed_restored_scene.yaml)
+
+This Blueprint is not specific or linked to a BLE ADV device: it is standard and can apply to whatever entity list.
+
+### Example 1.1: Full Restore as it was at switch OFF, with Fallback Scene
+
+Behavior at Switch ON: 
+* All restored entities are restored as they were on last switch OFF, with their last brightness / color setup.
+* If no restored scene found (after HA restart for example), apply Fallback Scene
+
+Drawbacks:
+* If only the Fan was ON at switch OFF, only the Fan will be ON at switch ON, which can be a problem at night...
+
+Automation example as seen in automation.yaml:
+
+```
+  alias: Full Restore
+  description: ''
+  use_blueprint:
+    path: NicoIIT/switch_multi_fixed_restored_scene.yaml
+    input:
+      button_switch: button.my_button
+      restored_entities:
+      - light.my_device_main_light
+      - light.my_device_second_light
+      - fan.my_device_main_fan
+      fixed_scenes_as_fallback: true
+      fixed_scenes:
+      - scene.my_fallback_scene
+```
+With Possible Scene in scene.yaml:
+
+```
+  name: My Fallback Scene
+  entities:
+    light.my_device_main_light:
+      state: 'on'
+  metadata: {}
+
+```
+
+### Example 1.2: Fixed Scene and Partial Restore
+
+Behavior at Switch ON:
+* The Fixed Scene is applied
+* All restored entities are restored as they were on last switch OFF, with their last brightness / color setup.
+
+Automation example as seen in automation.yaml (at switch ON: Main Light always ON / Second Light always OFF / Fan restored):
+
+```
+  alias: Fixed and Partial Restore
+  description: ''
+  use_blueprint:
+    path: NicoIIT/switch_multi_fixed_restored_scene.yaml
+    input:
+      button_switch: button.my_button
+      restored_entities:
+      - fan.my_device_main_fan
+      fixed_scenes:
+      - scene.my_fixed_scene
+```
+With Possible Scene in scene.yaml:
+
+```
+  name: My Fixed Scene
+  entities:
+    light.my_device_main_light:
+      state: 'on'
+  metadata: {}
+
+```
+
+
+## Examples for Switch cutting Power Supply of the Device
+The controlling wall switch is a switch `switch.my_switch`: when pressed it is going to state "on", and going back to state "off" when pressed again.
+
+Common behavior: 
+* the state of the switch is synchronized with the states of the entities: OFF if all entities are OFF, ON if at least one entity is ON
+* when HA or a synchronized remote is used to switch ON an entity, the switch is also switched ON
+
+The behavior of the different examples only differs on what is restored at Switch ON.
+
+Blueprint used: [NicoIIT/switch_ble_adv_with_power_cut.yaml](https://github.com/NicoIIT/ha-blueprints/blob/main/switch_ble_adv_with_power_cut.yaml)
+
+This Blueprint can only be used with a BLE ADV Device (needs ha-ble-adv v1.2.9 minimum as it includes `Device Trigger` feature).
+
+### Example 2.1: Default Setup
+
+Behavior at Switch ON: 
+* All entities of the Device are restored as they were on last switch OFF, with their last brightness / color setup.
+* If no entity is ON after restore (lost restore data after HA restart), all Light Entities are switched ON with their last brightness / color setup.
+
+Drawbacks:
+* If only the Fan was ON at switch OFF, only the Fan will be ON at switch ON, which can be a problem at night...
+
+Needs Device `Force Send` option.
+
+Automation example as seen in automation.yaml:
+
+```
+  alias: 'Default Setup'
+  description: ''
+  use_blueprint:
+    path: NicoIIT/switch_ble_adv_with_power_cut.yaml
+    input:
+      button_switch: switch.my_switch
+      device_id: 20ef9dac0d8cee7eb9fd7563fa1ada9b
+      default_scenes: []
+      delay_on:
+        hours: 0
+        minutes: 0
+        seconds: 1
+        milliseconds: 0
+      fixed_scenes: []
+```
+
+### Example 2.2: Customized Default Setup
+
+Globally same as previous, but the default behavior is customized by the "Default Scenes"
+
+Behavior at Switch ON: 
+* All entities of the Device are restored as they were on last switch OFF, with their last brightness / color setup.
+* If no entity is ON after restore (lost restore data after HA restart), the "Default Scenes" are applied
+* If no entity is ON after that, all Light Entities are switched ON with their last brightness / color setup.
+
+Drawbacks:
+* If only the Fan was ON at switch OFF, only the Fan will be ON at switch ON, which can be a problem at night...
+
+Needs Device `Force Send` option.
+
+Automation: same as 2.1 with specified "Default Scene".
+
+Example default Scene in scene.yaml with only Main Light is switched ON, with last brightness / color:
+
+```
+  name: My Default Scene
+  entities:
+    light.my_device_main_light:
+      state: 'on'
+  metadata: {}
+
+```
+
+Example default Scene in scene.yaml with Main Light with forced brightness / color and Second Light switched ON with last parameters:
+
+```
+  name: My Default Scene
+  entities:
+    light.my_device_main_light:
+      brightness: 8
+      color_temp_kelvin: 2000
+      state: 'on'
+    light.my_device_second_light:
+      state: 'on'
+  metadata: {}
+
+```
+
+### Example 2.3: Partial or Full Fixed Scene
+A fixed Scene is specifying the behavior at switch ON, it must define at least one entity with state ON.
+
+Behavior at Switch ON: 
+* The Fixed Scene is applied
+* All entities of the Device not defined in the Fixed Scene are restored as they were on last switch OFF, with their last brightness / color setup.
+
+Needs Device `Force Send` option.
+
+Automation: same as 2.1 with specified "Fixed Scene".
+
+Example Partial Fixed Scene in scene.yaml with only Main Light is switched ON, with last brightness / color, Fan and second light state restored:
+
+```
+  name: My Partial Fixed Scene
+  entities:
+    light.my_device_main_light:
+      state: 'on'
+  metadata: {}
+
+```
+
+Example Full Fixed Scene in scene.yaml, Main Light with forced brightness / color, Second Light and Fan always OFF (not restored):
+
+```
+  name: My Full Fixed Scene
+  entities:
+    light.my_device_main_light:
+      brightness: 8
+      color_temp_kelvin: 2000
+      state: 'on'
+    light.my_device_second_light:
+      state: 'off'
+    fan.my_device_main_fan:
+      state: 'off'
+  metadata: {}
+
+```
