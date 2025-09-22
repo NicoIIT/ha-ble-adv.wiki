@@ -71,6 +71,13 @@ Available entities:
 
 You just need to configure the entities that are effectively available on your device, select 'None' as entity type if not available (or if you do not want to create the corresponding entity in HA).
 
+Main Options:
+* Force 'xxx' at switch ON: this will ensure the given 'xxx' property is refreshed just after switch ON. It may be needed if your light lost it (due to power supply cut for example)
+* Commands always sent even if nothing changed: the list of commands that are always sent to the device even if it seems useless. It could be needed in case of de-synchronization in between HA and your device.
+  * Example 1 - the "Turn ON" is not selected (Default, Recommended): If the HA State of the light is ON, a Light 'Turn ON' on HA entity will do nothing as HA detects there is nothing to do (the HA Light entity is already ON). This is done to have faster response time from your device by avoiding the send of useless commands. 
+  * Example 2 - the "Turn ON" is selected: if the HA state of the light is ON but de-synchronized with the Device that is OFF, then a 'Turn ON' command on HA Light entity with still send the 'Turn ON' command to the device, and then the light will be re synchronized.
+  * Still it generates in most cases some useless commands and some Devices may NOT be happy AT all to re receive a 'Turn OFF' command while they are already OFF and could choose to 'Turn ON'... So be careful when activating these options: your device may not supports them.
+
 ## Configure another controller
 In this part you can link a supplementary controller to your HA integration, usually a Physical Remote.
 
@@ -80,6 +87,5 @@ Linking a supplementary controller will ensure that any action done by this cont
 Here you can modify the technical parameters of the integration:
 * The list of Bluetooth Adapters linked to this integration. Selecting several adapter is possible but __STRONGLY DISCOURAGED__: you can check the [troubleshooting guide](https://github.com/NicoIIT/ha-ble-adv/wiki/Troubleshooting-Guide#46-but-i-have-a-smart-setup-and-i-need-several-adapters-for-an-integration) if you want to know why. In particular no support will be provided if you do so.
 * The 'Minimum Duration': the minimum time (in milliseconds) in between 2 distinct commands sent to the device. It is quite high by default because some devices are simply discarding commands if sent too fast. You can try to reduce it to have successive commands more reactive but usually this will have as consequences some lost commands.
-* The 'Force the send of the commands even if nothing changed' does what it specifies: it always sends the commands requested for example by service call even if the HA entity state does not change. This is only needed in order to cope with 'not recommended' installs where there could be discrepancies in between the HA entities state and the Device (when a physical remote is not added as supplementary controller, or when a wall switch can cut the power of the device).
 * The 'Interval' / 'Repetition': Each command is advertised by the given adapter(s) 'Repetitions' times, at given 'Interval' (ms). If your light is sometimes missing some commands you can try to increase those parameters.
 
