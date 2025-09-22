@@ -53,12 +53,11 @@ So how to do that? Well the drawbacks of cutting the power supply of the device 
 Still there will ALWAYS be some drawbacks at switch ON (whatever the solution chosen) when the device is powered ON:
 * It needs some time to start, maybe 1 or 2 seconds, and during this elapsed it CANNOT receive commands
 * It will always start with a default state, usually Main Light 100% Brightness with neutral White, and then even if you re send commands quickly to change this afterwards you will always see this default state first, and it could look like a flash at night.
+* The solution may require to setup some potentially impacting Options on your entities such as "Forced Turn ON" or "Force Color / Brightness refresh on start, see [Configuration Guide - Entities](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#configure-lights--fans).
 
-The idea is globally the same than with a smart device not cutting the power supply of the device, but more complex to put in place with automation allowing to synchronize states / save states / act on any device entity state change (need release v1.2.9 minimum) ... 
+The idea is globally the same than with a smart device not cutting the power supply of the device, but more complex to put in place with automation allowing to synchronize states / save states / act on any device entity state change (need release v1.3.0 minimum) ... 
 
 An example Blueprint is available [here](https://github.com/NicoIIT/ha-blueprints/blob/main/switch_ble_adv_with_power_cut.yaml), well documented, it _should_ work but it has not been tested with a real switch effectively cutting the power supply of a Device.
-
-It may be needed to setup the Technical Parameter `Force Send` to True for the Device to have it properly resend up to date commands on Switch ON, see [Configuration Guide](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#technical-parameters).
 
 # Examples
 In all examples, the device `my_device` is composed of 3 entities:
@@ -111,7 +110,7 @@ Automation example as seen in automation.yaml:
       fixed_scenes:
       - scene.my_fallback_scene
 ```
-With Possible Scene in scene.yaml:
+With Scene in scene.yaml:
 
 ```
   name: My Fallback Scene
@@ -142,7 +141,7 @@ Automation example as seen in automation.yaml (at switch ON: Main Light always O
       fixed_scenes:
       - scene.my_fixed_scene
 ```
-With Possible Scene in scene.yaml:
+With Scene in scene.yaml:
 
 ```
   name: My Fixed Scene
@@ -161,13 +160,22 @@ The controlling wall switch is a switch `switch.my_switch`: when pressed it is g
 
 Common behavior: 
 * the state of the switch is synchronized with the states of the entities: OFF if all entities are OFF, ON if at least one entity is ON
-* when HA or a synchronized remote is used to switch ON an entity, the switch is also switched ON
+* when HA or a synchronized remote is used to switch ON an entity, the switch is also switched ON and only the switched ON entity is ON
 
-The behavior of the different examples only differs on what is restored at Switch ON.
+The behavior of the different examples only differs on what is restored at switch 'Switch ON'.
 
 Blueprint used: [NicoIIT/switch_ble_adv_with_power_cut.yaml](https://github.com/NicoIIT/ha-blueprints/blob/main/switch_ble_adv_with_power_cut.yaml)
 
-This Blueprint can only be used with a BLE ADV Device (needs ha-ble-adv v1.2.9 minimum as it includes `Device Trigger` feature).
+This Blueprint can only be used with a BLE ADV Device (needs ha-ble-adv v1.3.0 minimum as it includes `Device Trigger` feature and entity options to Force the send of commands even if no change detected).
+
+[Entity options](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#configure-lights--fans) needed depending on the actions of your device on power supply cut:
+* If your device changes Light Brightness / Color: 'Refresh Color / Brightness at light level'
+* If your device changes Light State : 
+   * if it switches it ON  by default: Command always sent - 'Turn OFF'
+   * if it switches it OFF by default: Command always sent - 'Turn ON'
+* If your device changes Fan State:
+   * if it switches it ON  by default: Command always sent - 'Turn OFF'
+   * if it switches it OFF by default: Command always sent - 'Turn ON'
 
 ### Example 2.1: Default Setup
 
@@ -177,8 +185,6 @@ Behavior at Switch ON:
 
 Drawbacks:
 * If only the Fan was ON at switch OFF, only the Fan will be ON at switch ON, which can be a problem at night...
-
-Needs Device `Force Send` option.
 
 Automation example as seen in automation.yaml:
 
@@ -210,8 +216,6 @@ Behavior at Switch ON:
 
 Drawbacks:
 * If only the Fan was ON at switch OFF, only the Fan will be ON at switch ON, which can be a problem at night...
-
-Needs Device `Force Send` option.
 
 Automation: same as 2.1 with specified "Default Scene".
 
@@ -247,8 +251,6 @@ A fixed Scene is specifying the behavior at switch ON, it must define at least o
 Behavior at Switch ON: 
 * The Fixed Scene is applied
 * All entities of the Device not defined in the Fixed Scene are restored as they were on last switch OFF, with their last brightness / color setup.
-
-Needs Device `Force Send` option.
 
 Automation: same as 2.1 with specified "Fixed Scene".
 
