@@ -67,7 +67,7 @@ In all examples, the device `my_device` is composed of 3 entities:
 
 When needed by Blueprints, the `device_id` parameter is the id of the device to be controlled, it is much more easy to find it using the Graphical UI to create Automation from a Blueprint.
 
-The Device Technical Parameter `Force Send` can be recommended in some examples, see [Configuration Guide](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#technical-parameters)
+You can find more info in HA doc on [Blueprints](https://www.home-assistant.io/docs/automation/using_blueprints/) and [Scene](https://www.home-assistant.io/docs/scene/) / [Scene Editor](https://www.home-assistant.io/docs/scene/editor/).
 
 ## Examples for Button NOT cutting Power Supply of the Device
 The controlling wall switch `button.my_button` is either:
@@ -170,10 +170,7 @@ This Blueprint can only be used with a BLE ADV Device (needs ha-ble-adv v1.3.0 m
 
 [Entity options](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#configure-lights--fans) needed depending on the actions of your device on power supply cut:
 * If your device changes Light Brightness / Color: 'Refresh Color / Brightness at light level'
-* If your device changes Light State : 
-   * if it switches it ON  by default: Command always sent - 'Turn OFF'
-   * if it switches it OFF by default: Command always sent - 'Turn ON'
-* If your device changes Fan State:
+* If your device changes Light / Fan State : 
    * if it switches it ON  by default: Command always sent - 'Turn OFF'
    * if it switches it OFF by default: Command always sent - 'Turn ON'
 
