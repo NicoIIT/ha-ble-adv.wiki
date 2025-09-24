@@ -1,11 +1,11 @@
-Well mainly because you have not read properly the guidelines, the docs or you were simply lazy filling the Issue, and the maintainer has no time to loose with people that either have not even tried to find the answer to their question in the docs, or that think the guidelines are not applying to them because they think they deserve it.
+Well mainly because you have not read properly the guidelines, the docs or you were simply lazy filling the Issue, and the maintainer has no time to loose with people that either have not even tried to find the answer to their question in the docs, or that think the guidelines are not applying to them.
 
 But let's go more into details!
 
 # Rejection Reasons
 
 ## Rejection Reason 1: Wrong Issue Type
-You have the [choice](https://github.com/NicoIIT/ha-ble-adv/issues/new/choose) in between different issue templates (type) with a small description on when using which one, but you made the wrong choice. There are different templates so that you can provide different info based on your issue type: filling the wrong template will lead to missing info or not accurate requested info and then frustration for you and for me. Take 30s to read the description and open an Issue with the relevant template!
+You have the [choice](https://github.com/NicoIIT/ha-ble-adv/issues/new/choose) in between different issue templates (type) with a small description on when using which one, but you made the wrong choice. There are different templates so that you can provide different info based on your issue type: filling the wrong template will lead to missing info or not accurate requested info and then frustration for you and for the maintainer. Take 30s to read the descriptions and open an Issue with the relevant template!
 
 **Maintainer Annoyed** Level: :imp::imp:
 
@@ -18,7 +18,9 @@ Another problem is to have several Issues mixed in One: this is unclear.
 
 
 ## Rejection Reason 3: Answer in the doc
-The issue you have already has an answer in the docs so you have not read carefully the docs and this is a major lack of respect for the maintainer that is making a lot of efforts to maintain those docs in order to have people able to solve their problem on their own.
+The issue you have already has an answer in the docs so you have not read carefully the docs whereas this is the minimum to do before opening an Issue. The maintainer is making a lot of efforts to maintain those docs in order to have people able to solve their problem on their own.
+
+_Why not giving the link to the interesting part of the doc directly as an answer instead of rejecting?_ Because the goal is to have you read the docs BEFORE opening an Issue, and if the maintainer gives you the link to the answer you will keep avoid reading the docs and opening useless issues.
 
 **Maintainer Annoyed** Level: :imp::imp:
 
@@ -31,9 +33,9 @@ Each template has a list of mandatory info needed for the maintainer to be able 
 ## Rejection Reason 5: Laziness
 This is one of the worst: you know you have not filled the mandatory info, and you add a small comment saying 'let me know if you need more info' or 'I do not think it is needed in this case'. Yes more info IS needed AND already requested!!!!
 
-How is this interpreted by the maintainer? Well you better know the info needed for the maintainer to investigate your issue, so you may solve your issue on your own as you are obviously more skilled than the maintainer...
+How is this interpreted by the maintainer? Well the maintainer tells you what info he needs to investigate your issue, but thanks to your strong experience you know he is wrong and that he does not need it: you are obviously more skilled than the maintainer so why don't you solve your issue on your own?
 
-You are not the maintainer and then you have no knowledge on what is needed and what is not needed for the maintainer to investigate your issue in particular, so follow the template and provide what is requested!
+You are not the maintainer and then you have no knowledge on what is needed or not needed for the maintainer to investigate your issue in particular, so follow the template and provide what is requested!
 
 **Maintainer Annoyed** Level: :imp::imp::imp::imp:
 
@@ -47,8 +49,6 @@ You opened an issue, the maintainer replied (usually very fast) requesting some 
 ## Rejection Reason 7: Disrespect
 The maintainer is working hard to provide you with a FREE software of very good quality. As a client of this software the maintainer asks you to show a minimum of respect. Just put yourself in the shoes of the maintainer: you spent months working on free software for the community and you have a guy coming with just one sentence 'your software does not work' (or equivalent) or 'I do not manage to have it work because of you'.
 
-Another lack of respect is to add a comment to an issue that was rejected by the maintainer (and then closed), trying to justify yourself.
-
 **Maintainer Annoyed** Level: :imp::imp::imp::imp::imp:
 
 
@@ -59,7 +59,19 @@ You are simply lying saying you carefully read the docs. In some places of the d
 **Maintainer Annoyed** Level: :imp::imp::imp::imp::imp:
 
 
-# And after that
-Do not argue, the maintainer is always right: trying to justify whatever in the closed issue is a Lack of Respect! This includes the false apologies like 'I am sorry **but**...'.
+# And after that ?
+Well you have several options:
+1. You recognize you were wrong and then apology in the closed issue is a good idea (RECOMMENDED: it _may_ reset the 'Maintainer Annoyed level'):
+    * Sorry I should have read the doc more carefully, my bad
+    * Sorry I should have filled the template more carefully and not make you loose your time
 
-If you think your Issue is still relevant then you can open another issue for your problem and if it is properly filled the maintainer will handle it. If you fail a second time to fill a proper issue then the maintainer will NOT be happy at all and depending on the accumulated 'Annoyed level', you may be banned.
+    If you think the issue is still valid, you can open a new one with a complete template
+
+2. You can contest the rejection in the closed issue by exposing very good reasons and the maintainer will either:
+    * Apology, and then either Re-Open the issue himself and / or update the doc to make it clearer
+    * Reject your contest with direct links to the doc or screenshots to prove you wrong. In this case you FORCED the maintainer to provide you an answer already in the docs which is not acceptable, you will then be BANNED from all the maintainer repositories
+
+Please Note that:
+* False apologies like 'I am sorry **but**...' are considered a contest.
+* Depending on the accumulated 'Maintainer Annoyed level' (potentially on several distinct Issues), you may also be directly BANNED
+
