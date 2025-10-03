@@ -35,6 +35,9 @@ With your ESPHome device named `esp-proxy`, you should see the following log eit
 
 If it is not the case then there is an issue in between HA and your ESPHome device, please check ESPHome doc to ensure your component is linked to HA.
 
+Note that the discovery of the `ble_adv_proxy` is based on the `text_sensor` named 'ble_adv_proxy_name' created by the component and appearing in the Diagnostics sensors of the ESPHome Node in HA. The ID of this sensor must NEVER be modified (the format 'sensor.(\w+)_ble_adv_proxy_name' is a key to detect the proxy), and the sensor must NOT be disabled.
+
+
 ## Step 1.3: Physical Configuration
 Most of the issues are due to Bluetooth Range so for test purpose you should ensure that:
 * You (and your phone) are located less than 3 meters away from the Bluetooth Adapter, and in direct view (no wall).
