@@ -37,13 +37,6 @@ logger:
   logs:
     custom_components.ble_adv: debug
 
-# Avoid streaming warning in recorder while using ble_adv_proxy
-# 2025-08-15 15:03:33.559 WARNING (Recorder) [homeassistant.components.recorder.table_managers.event_data] Event is not JSON serializable: (...)
-# If I have time one day I will open an issue to HA Core for this...
-recorder:
-  exclude:
-    event_types:
-      - call_service
 ```
 
 # Options for each integration
