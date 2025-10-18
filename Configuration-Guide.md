@@ -71,6 +71,9 @@ Main Options:
   * Example 2 - the "Turn ON" is selected: if the HA state of the light is ON but de-synchronized with the Device that is OFF, then a 'Turn ON' command on HA Light entity with still send the 'Turn ON' command to the device, and then the light will be re synchronized.
   * Still it generates in most cases some useless commands and some Devices may NOT be happy AT all to re receive a 'Turn OFF' command while they are already OFF and could choose to 'Turn ON'... So be careful when activating these options: your device may not supports them.
 
+Light Specific Options:
+* _Minimum Brightness_: The minimum brightness level accepted by the HA UI and services. If a user is trying to setup a level lower than this value, the level is forced to this value. The goal is to avoid sending the device a value that it is not supporting, meaning that would switch off the device and lead to a device ON / OFF state different from the HA entity ON / OFF state. By default it is setup to 3% which should be OK for most devices but it can be lowered if the device supports it, or increased if needed.
+
 ## Configure another controller
 In this part you can link a supplementary controller to your HA integration, usually a Physical Remote.
 
