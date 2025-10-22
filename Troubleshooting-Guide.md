@@ -14,10 +14,13 @@ You can use 2 types of Bluetooth Adapter, depending if your Host is supporting i
 ## Step 1.2a: Using the Host Bluetooth Adapter
 This is the easiest but it requires the following:
 * Your HOST OS is Linux Based: the way we use the Bluetooth Stack is not available if your host is on macOS or Windows (and it will never be)
+* You are NOT using a VM layer as the Bluetooth Adapter is not directly accessible in such setup
 * You have a Bluetooth Adapter available on your Host (either directly or on a USB stick)
 * Your HA is installed either:
     * using HASS OS (standard install)
     * using docker container with HA container installed as root user and network mode 'host' (direct access to host network). A workaround is available [here](https://github.com/NicoIIT/ha-ble-adv/wiki/Workaround-for-HA-non-'network_mode:-host'-or-non-root-installations) in case your HA container is not root or cannot access the host network directly, but it can be difficult to put in place.
+
+Please note the fact your Host Bluetooth adapter is detected and able to listen to commands does NOT mean it is able to emit commands and then control your Device.
 
 If your base HA install does not follow those requirements then you cannot use the Host Bluetooth Adapter, but you can still use the second option with a `ble_adv_proxy`.
 
