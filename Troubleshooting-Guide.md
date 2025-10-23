@@ -118,7 +118,9 @@ In case you want to modify the configuration then follow the [configuration guid
 Some devices are not available to receive commands while they are still processing one. You can increase the 'Minimum Duration' in between 2 commands in the 'Technical' part of the configuration to be sure we will wait this delay before sending new commands to the Device.
 
 ### 4.2. When I change the color of my Cold / Warm White light from COLD to WARM in HA, it results in the reversed action on the device
-The issue is not understood, but there is an option to fix it: modify the entity parameters and check the box "Reverse Cold / Warm"
+The issue is probably that your device has been wrongly assembled (White and Yellow lights are inverted) and it is then answering the revert way it should to Cold / Warm / K+ / K- commands, whatever if they are coming from a Remote, a Phone App or HA.
+
+There is an option to specify your Device is wrongly answering to commands: modify the entity parameters and check the box "Reverse Cold / Warm"
 
 ### 4.3. When I switch OFF my entity, the device fully resets its state to the default and is then not aligned with HA state when I switch it back ON (color, brightness, fan direction, ...)
 You can force the re send of the HA state when the entity is switched ON: modify the entity parameters and check the box "Force (...) refresh when switched ON".
