@@ -10,6 +10,6 @@ In order to use it, you will need to [manually download the version from HACS](h
 
 
 > [!CAUTION]
-> Once done, HACS _may_ propose you immediately to re install the `latest` version, as it is is job to always propose the last stable version, but you must not do it as it would override what you just installed.
+> Once done, HACS _may_ propose you immediately to re install the `latest` version, as it is its job to always propose the last stable version, but you must not do it as it would override what you just installed.
 
 A restart of HA is needed anyway, as always when installing a new version.
