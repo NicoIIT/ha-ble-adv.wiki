@@ -13,6 +13,3 @@ In order to use it, you will need to [manually download the version from HACS](h
 > Once done, HACS _may_ propose you immediately to re install the `latest` version, as it is is job to always propose the last stable version, but you must not do it as it would override what you just installed.
 
 A restart of HA is needed anyway, as always when installing a new version.
-
-> [!NOTE]
-> Please be aware the version shown in the BLE ADV integration page of your HA may still be the base version as very often the maintainer does not take the time to update it :smile: 
