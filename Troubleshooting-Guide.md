@@ -182,3 +182,13 @@ Your install may have frequent de-synchronization in between the HA entities sta
 It is recommended to correct those problems in order to always have HA entities state aligned with physical Device state. 
 
 If it is not possible (or you do not want to put it in place) you may face issues as HA would not send commands if it detects there is nothing to be done, for instance it will not send the command to switch OFF if the HA entity state is already OFF. This is done in order to optimize the commands sent and have the device react faster by processing only the commands it needs. Still if you want to bypass this optimization you can change this in the [Entity Options](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#configure-lights--fans) for 'Turn ON' and 'Turn OFF' commands.
+
+### 4.14. I only have ON/OFF Button for Fan / Light
+Well in fact no, the standard HA UI shows _only_ ON/OFF button in the Device Page:
+
+<img width="325" height="223" alt="Entities" src="https://github.com/user-attachments/assets/3ac14aee-61c0-480e-ab61-b7104b65898e" />
+
+But if you click on the Entity Name (surrounded in red) you can access the Full UI:
+
+<img width="561" height="738" alt="image" src="https://github.com/user-attachments/assets/f996ed66-b0cb-4b95-9835-74dec1ebd60f" />
+<img width="562" height="685" alt="image" src="https://github.com/user-attachments/assets/6a8f9f58-3a84-4da5-bece-be219f40d4e9" />
