@@ -183,6 +183,11 @@ It is recommended to correct those problems in order to always have HA entities 
 
 If it is not possible (or you do not want to put it in place) you may face issues as HA would not send commands if it detects there is nothing to be done, for instance it will not send the command to switch OFF if the HA entity state is already OFF. This is done in order to optimize the commands sent and have the device react faster by processing only the commands it needs. Still if you want to bypass this optimization you can change this in the [Entity Options](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#configure-lights--fans) for 'Turn ON' and 'Turn OFF' commands.
 
+Even if everything is properly setup, it can happen the ON/OFF state of your HA integration and the Device is de-synchronized, it can be due to a command "lost" or BLE interference or whatever. The symptom is that the ON/OFF commands have the reversed effect on the Device. In such case you can easily re-synchronize the 2 states by performing a ON or OFF command while the HA integration is offline:
+* Stop HA OR disable the HA integration controlling your Device
+* Change the state of the Device using a Remote or Phone App
+* Re start HA OR re-enable the HA integration controlling your Device
+
 ### 4.14. I only have ON/OFF Button for Fan / Light
 Well in fact no, the standard HA UI shows _only_ ON/OFF button in the Device Page:
 
