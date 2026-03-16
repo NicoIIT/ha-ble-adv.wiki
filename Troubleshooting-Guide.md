@@ -158,6 +158,26 @@ Well ... Sh*** happens ... Only one has been [reported](https://github.com/NicoI
 
 Still when using the very low level interfaces of the Host Bluetooth Stack there could be bad interactions with other components using the Bluetooth Stack. Unfortunately nothing can be done to correct this as there is no other way to have it work, so if you face such issues I would advise NOT to use the Bluetooth Stack of the Host(and even fully deactivate it, see 4.10) but to use a `ble_adv_proxy` as Bluetooth Adapter, this will guarantee there is no such bad interactions.
 
+### 4.9. I have streaming Warning whereas everything is OK
+You may face issues for example with HA Bluetooth integration resetting your HCI Bluetooth adapter and triggering a WARNING in `ble_adv.adapter` module such as this one:
+
+```
+2026-03-14 05:17:34.766 WARNING (MainThread) [custom_components.ble_adv.adapters] Manager Refresh - Event: 0x0006
+```
+
+This indicates a problem: your adapter is not available during a small elapsed, but it may stream due to recurrent adapter reset by HA Bluetooth (see [issue](https://github.com/NicoIIT/ha-ble-adv/issues/211))
+
+Still if you think this is not a problem you can deactivate this log using a [log filter](https://www.home-assistant.io/integrations/logger/#log-filters):
+
+```yaml
+logger:
+  filters:
+    custom_components.ble_adv.adapters:
+      - "Manager Refresh - Event: 0x0006"
+```
+
+Please note this solution is a standard HA Logger feature and it can be adapted to any streaming log you want to remove.
+
 ### 4.10. My Bluetooth hci adapters are logging warnings and errors while I am not using them (I have a proxy)
 The Bluetooth adapters of the Host are sometimes very unstable and going in looping errors after a few hours / days, leading to this integration logging Warning or Errors while trying to recover them, and most of the time a reboot of the host is needed to fully recover. 
 
