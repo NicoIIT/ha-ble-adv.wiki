@@ -1,13 +1,16 @@
-Well mainly because you have not read properly the guidelines, the docs or you were simply lazy filling the Issue, and the maintainer has no time to loose with people that either have not even tried to find the answer to their question in the docs, or that think the guidelines are not applying to them.
+Well mainly because you have not read properly the docs or you were simply lazy selecting the relevant template to be used or filling the Issue, and the maintainer has no time to loose with people that either have not even tried to find the answer to their question in the docs, or that did not take the time to properly fill the needed info **_despite the red warning in the template_**.
 
-But let's go more into details!
+Knowing that, you can check in details the `Rejection Reasons` below, and the `And After that ?` to know what can be done.
+
+Strangely (or not...), **_nearly all the rejected issues are not re-opened with relevant template / info nor challenged_**, which either means the requester _finally_ found the answer in the docs or is not motivated enough to challenge the rejection nor to provide the needed info in a new issue: the rejection was clearly the good choice.
 
 # Rejection Reasons
 
 ## Rejection Reason 1: Wrong Issue Type
-You have the [choice](https://github.com/NicoIIT/ha-ble-adv/issues/new/choose) in between different issue templates (type) with a small description on when using which one, but you made the wrong choice. There are different templates so that you can provide different info based on your issue type: filling the wrong template will lead to missing info or not accurate requested info and then frustration for you and for the maintainer. Take 30s to read the descriptions and open an Issue with the relevant template!
+You have the [choice](https://github.com/NicoIIT/ha-ble-adv/issues/new/choose) in between different issue templates (type) with a small description on when using which one, but you made the wrong choice. There are different templates so that you can provide different info based on your issue type: filling the wrong template will lead to missing info or not accurate requested info and then frustration for you and for the maintainer. Take 30s to read the descriptions and re-open an Issue with the relevant template!
 
 **Maintainer Annoyed** Level: :imp::imp:
+
 
 ## Rejection Reason 2: Issue already existing or Mixed
 Another Issue is already existing for the same problem (opened or closed) and you should have checked them before opening a new issue.
