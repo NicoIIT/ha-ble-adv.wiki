@@ -61,6 +61,12 @@ You are simply lying saying you carefully read the docs. In some places of the d
 
 **Maintainer Annoyed** Level: :imp::imp::imp::imp::imp:
 
+## Rejection Reason 9: Follow Contribution Guidelines
+Your issue must be follow basic [Contribution Guidelines](https://github.com/NicoIIT/ha-ble-adv/blob/main/CONTRIBUTING.md):
+* Fully Written in the official language of this component: ENGLISH
+* Be properly formatted using Markdown language
+
+**Maintainer Annoyed** Level: :imp::imp::imp::imp::imp:
 
 # And after that ?
 Well you have several options:
