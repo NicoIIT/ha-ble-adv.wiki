@@ -204,9 +204,9 @@ It is recommended to correct those problems in order to always have HA entities 
 If it is not possible (or you do not want to put it in place) you may face issues as HA would not send commands if it detects there is nothing to be done, for instance it will not send the command to switch OFF if the HA entity state is already OFF. This is done in order to optimize the commands sent and have the device react faster by processing only the commands it needs. Still if you want to bypass this optimization you can change this in the [Entity Options](https://github.com/NicoIIT/ha-ble-adv/wiki/Configuration-Guide#configure-lights--fans) for 'Turn ON' and 'Turn OFF' commands.
 
 Even if everything is properly setup, it can happen the ON/OFF state of your HA integration and the Device is de-synchronized, it can be due to a command "lost" or BLE interference or whatever. The symptom is that the ON/OFF commands have the reversed effect on the Device. In such case you can easily re-synchronize the 2 states by performing a ON or OFF command while the HA integration is offline:
-* Stop HA OR disable the HA integration controlling your Device
-* Change the state of the Device using a Remote or Phone App
-* Re start HA OR re-enable the HA integration controlling your Device
+* Switch the config switch "No Command Mode" to ON (all changes done on HA are NOT sent to the Device)
+* Change the state of the Device in HA
+* Switch BACK the config switch "No Command Mode" to OFF (all changes done on HA are now sent to the Device)
 
 ### 4.14. I only have ON/OFF Button for Fan / Light
 Well in fact no, the standard HA UI shows _only_ ON/OFF button in the Device Page:
@@ -217,3 +217,8 @@ But if you click on the Entity Name (surrounded in red) you can access the Full 
 
 <img width="561" height="738" alt="image" src="https://github.com/user-attachments/assets/f996ed66-b0cb-4b95-9835-74dec1ebd60f" />
 <img width="562" height="685" alt="image" src="https://github.com/user-attachments/assets/6a8f9f58-3a84-4da5-bece-be219f40d4e9" />
+
+### 4.15 I have a Zhimei_fan_vx codec and the ON / OFF of the main light is reversed
+Well you should _**REALLY**_ first check the chapter 4.13 as it is probably your main issue. If you still have an issue after that then it can be a problem of your device using reversed command for the main Light ON and OFF.
+
+You can invert the commands sent by HA by reconfiguring your device(see configuration guide) and in the 'Technical' part select the **_Translator Set_** that reverts the ON / OFF. The same can be done in the Supplementary Controller options if needed.
