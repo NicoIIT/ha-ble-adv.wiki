@@ -74,14 +74,20 @@ Main Options:
 Light Specific Options:
 * _Minimum Brightness_: The minimum brightness level accepted by the HA UI and services. If a user is trying to setup a level lower than this value, the level is forced to this value. The goal is to avoid sending the device a value that it is not supporting, meaning that would switch off the device and lead to a device ON / OFF state different from the HA entity ON / OFF state. By default it is setup to 3% which should be OK for most devices but it can be lowered if the device supports it, or increased if needed.
 
-## Configure another controller
-In this part you can link a supplementary controller to your HA integration, usually a Physical Remote.
+## Configure other controllers
+In this part you can link supplementary controllers to your HA integration, usually one or several Physical Remotes.
 
 Linking a supplementary controller will ensure that any action done by this controller will be listened by the integration and the entities state will be updated accordingly: this way the state of the entities in HA is always accurate!
 
+Options for each controller:
+* **_Name_**: give it a friendly name to be used as referenced in this configuration for further updates.
+* **_Translator Set_**: a different set of translators to be used for the remote.
+* **_Controlling the Device_**: for some devices, setting up HA or a Phone App as controller will prevent the Remote to control the Device. With this option you can indicate that the Remote is NOT controlling the Device, and then that the commands it emits should also be re sent to the Device by HA
+
 ## Technical Parameters
 Here you can modify the technical parameters of the integration:
-* The list of Bluetooth Adapters linked to this integration. Selecting several adapter is possible but __STRONGLY DISCOURAGED__: you can check the [troubleshooting guide](https://github.com/NicoIIT/ha-ble-adv/wiki/Troubleshooting-Guide#46-but-i-have-a-smart-setup-and-i-need-several-adapters-for-an-integration) if you want to know why. In particular no support will be provided if you do so.
-* The 'Minimum Duration': the minimum time (in milliseconds) in between 2 distinct commands sent to the device. It is quite high by default because some devices are simply discarding commands if sent too fast. You can try to reduce it to have successive commands more reactive but usually this will have as consequences some lost commands.
-* The 'Interval' / 'Repetition': Each command is advertised by the given adapter(s) 'Repetitions' times, at given 'Interval' (ms). If your light is sometimes missing some commands you can try to increase those parameters.
+* The list of **_Bluetooth Adapters_** linked to this integration. Selecting several adapter is possible but __STRONGLY DISCOURAGED__: you can check the [troubleshooting guide](https://github.com/NicoIIT/ha-ble-adv/wiki/Troubleshooting-Guide#46-but-i-have-a-smart-setup-and-i-need-several-adapters-for-an-integration) if you want to know why. In particular no support will be provided if you do so.
+* _**Translator Set**_: the translator set to be used, as some codecs offer different sets of translators in order to adapt to Device that have some slightly different behaviors.
+* The **_Minimum Duration_**: the minimum time (in milliseconds) in between 2 distinct commands sent to the device. It is quite high by default because some devices are simply discarding commands if sent too fast. You can try to reduce it to have successive commands more reactive but usually this will have as consequences some lost commands.
+* The **_'Interval' / 'Repetition'_**: Each command is advertised by the given adapter(s) 'Repetitions' times, at given 'Interval' (ms). If your light is sometimes missing some commands you can try to increase those parameters.
 
