@@ -62,11 +62,21 @@ You are simply lying saying you carefully read the docs. In some places of the d
 **Maintainer Annoyed** Level: :imp::imp::imp::imp::imp:
 
 ## Rejection Reason 9: Follow Contribution Guidelines
-Your issue must be follow basic [Contribution Guidelines](https://github.com/NicoIIT/ha-ble-adv/blob/main/CONTRIBUTING.md):
+Your issue must follow the basic [Contribution Guidelines](https://github.com/NicoIIT/ha-ble-adv/blob/main/CONTRIBUTING.md):
 * Fully Written in the official language of this component: ENGLISH
 * Be properly formatted using Markdown language
 
 **Maintainer Annoyed** Level: :imp::imp::imp::imp::imp:
+
+## Rejection Reason 10: Missing reference to troubleshooting guide
+The issue is very similar to something already described in a chapter of the Troubleshooting Guide, but you have NOT provided the reference to this chapter (nor the result of your tests) in the part of the issue where it is requested.
+
+For the maintainer, it means either:
+* you have missed this chapter, and you should then read the Troubleshooting Guide more carefully
+* you have seen the chapter but you have not tested it, as you think you better directly ask the Maintainer if it is relevant and make him lose its time
+* you have seen the chapter, have tested it, but you decided not to inform the maintainer of the results for whatever stupid reason (as not good for you, or too long to write, or you do not think it is relevant...). The maintainer will then think you have not done the effort to read the guide...
+
+**Maintainer Annoyed** Level: :imp::imp::imp::imp:
 
 # And after that ?
 Well you have several options:
