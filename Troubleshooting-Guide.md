@@ -222,3 +222,8 @@ But if you click on the Entity Name (surrounded in red) you can access the Full 
 Well you should _**REALLY**_ first check the chapter 4.13 as it is probably your main issue. If you still have an issue after that then it can be a problem of your device using reversed command for the main Light ON and OFF.
 
 You can invert the commands sent by HA by reconfiguring your device(see configuration guide) and in the 'Technical' part select the **_Translator Set_** that reverts the ON / OFF. The same can be done in the Supplementary Controller options if needed.
+
+### 4.16 I cannot download the Diagnostic Dump
+Since HA 2026.8.3 (at least), the call to an external link (used by the Config Flow to download the Diagnostic Dump) must use a complete url, and not a relative url. The problem is that as integration owner we have no knowledge of it, and we can only rely on the URL provided by HA using the standard `get_url` feature.
+
+If you are behind a proxy, this feature relies on the fact you properly configured at least the [external_url](https://www.home-assistant.io/integrations/homeassistant/#external_url).
