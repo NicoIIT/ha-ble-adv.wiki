@@ -9,7 +9,7 @@ This component is based on the protocol used by a list of Supported Android Phon
 If it is not the case, but you are __SURE__ a Phone App using BLE Advertising is controlling your device (doc to check a remote [here](https://github.com/NicoIIT/ha-ble-adv/wiki/How-to-know-if-my-Physical-Remote-is-using-BLE-Advertising-to-control-my-device), but it is the same for a Phone App), you can request for the [Support of this new App](https://github.com/NicoIIT/ha-ble-adv/issues/new?template=new_app.yml), but this is a very complex and time consuming step for both you and me, so be sure you really want to do so and be ready to spend a lot of time in testing and debugging.
 
 ## Step 1.2: Bluetooth Adapter
-You can use 2 types of Bluetooth Adapter, depending if your Host is supporting it or not.
+You can use 3 types of Bluetooth Adapter: HCI (Host Bluetooth), ESP (`ble_adv_proxy`) and Shelly.
 
 ## Step 1.2a: Using the Host Bluetooth Adapter
 This is the easiest but it requires the following:
