@@ -40,6 +40,17 @@ If it is not the case then there is an issue in between HA and your ESPHome devi
 
 Note that the discovery of the `ble_adv_proxy` is based on the `text_sensor` named 'ble_adv_proxy_name' created by the component and appearing in the Diagnostics sensors of the ESPHome Node in HA. The ID of this sensor must NEVER be modified (the format 'sensor.(\w+)_ble_adv_proxy_name' is a key to detect the proxy), and the sensor must NOT be disabled.
 
+### Step 1.2c: Using a Shelly Device
+This feature is officially available starting v2.2.9.
+
+It requires a compatible Shelly Device:
+* Added to HA as an official Shelly integration, and active.
+* Have an internal Shelly firmware version at least 2.0.0
+* Have the "Bluetooth Scanner" mode Active and working, see [HA Shelly Options](https://www.home-assistant.io/integrations/shelly/#options)
+
+If your Shelly Device is not detected as a compatible Bluetooth Adapter, you can check the [Tool Diagnostic Dump](https://github.com/NicoIIT/ha-ble-adv/wiki/Diagnostic-Dumps#the-tool-generated-diagnostic-dump) and search for 'Discarded' log for the reason why.
+
+WARNING: due to some technical constraints, such Adapter cannot control some Devices with some protocols (Ruixin and some Remote Protocols), still it should be compatible with most Phone App protocols.
 
 ## Step 1.3: Physical Configuration
 Most of the issues are due to Bluetooth Range so for test purpose you should ensure that:
