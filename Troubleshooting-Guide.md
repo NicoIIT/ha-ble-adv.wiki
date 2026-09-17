@@ -11,7 +11,7 @@ If it is not the case, but you are __SURE__ a Phone App using BLE Advertising is
 ## Step 1.2: Bluetooth Adapter
 You can use 3 types of Bluetooth Adapter: HCI (Host Bluetooth), ESP (`ble_adv_proxy`) and Shelly.
 
-## Step 1.2a: Using the Host Bluetooth Adapter
+### Step 1.2a: Using the Host Bluetooth Adapter
 This is the easiest but it requires the following:
 * Your HOST OS is Linux Based: the way we use the Bluetooth Stack is not available if your host is on macOS or Windows (and it will never be)
 * You are NOT using a VM layer as the Bluetooth Adapter is not directly accessible in such setup
@@ -24,7 +24,7 @@ Please note the fact your Host Bluetooth adapter is detected and able to listen 
 
 If your base HA install does not follow those requirements then you cannot use the Host Bluetooth Adapter, but you can still use the second option with a `ble_adv_proxy`.
 
-## Step 1.2b: Using a `ble_adv_proxy`
+### Step 1.2b: Using a `ble_adv_proxy`
 This requires to have an ESP32 and install on it a `ble_adv_proxy`. Please be sure you managed to create a `ble_adv_proxy` following the dedicated [doc](https://github.com/NicoIIT/esphome-ble_adv_proxy?tab=readme-ov-file#esphome-custom-component-ble_adv_proxy), and that you linked it to your Home Assistant.
 
 Just for the dyslexic people let me specify a `bluetooth_proxy` is NOT a `ble_adv_proxy`: it does not support some features required for this component to work.
