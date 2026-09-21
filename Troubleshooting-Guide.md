@@ -69,7 +69,12 @@ If no adapter is found you have a problem in your setup, please recheck step 1.2
 If you still need some help then open a 'Config Flow Discovery' Issue, you can download the mandatory Diagnostic Dump in `Tools and Helpers-> Diagnostic Dump`
 
 ## Step 3.2: Device Discovery and validation
-Please check the relevant step either 3.2a or 3.2b or 3.2c
+When using any of the discovery or install step that follow you will use advanced Home Assistant Config Flow features, in particular the [Progress Flow](https://developers.home-assistant.io/docs/data_entry_flow_index/#show-progress--show-progress-done) (based on Web Sockets and HA Events). If for some reason it is fully failing with Technical Error messages or infinite Spinner, it means something is broken with your Home Assistant instance and its communication with your Browser, and this can be diagnosed and solved checking these:
+* Your browser: use a standard one such as Chrome and Firefox, and try to deactivate ALL extensions
+* Your Reverse Proxy configuration (such as Nginx or Apache. If you do not know what it is forget about it): try a direct access without going via the proxy.
+* Your other installed custom_components: try to deactivate ALL of them except `ble_adv`, some are know to cause issues as badly implemented
+
+If the config flow is progressing OK, please check the relevant step either 3.2a or 3.2b
 
 ## Step 3.2a: Duplicate Config Flow
 Please be sure the controller you want to duplicate the config from is properly controlling the device: if it is not the case then duplicating its config is useless...
@@ -86,21 +91,7 @@ If one or several configurations are detected but that none of them are making t
 * First of all please recheck Step 1.3.
 * You can check it with the dedicated [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-Bluetooth-Range-of-a-ble_adv_proxy) in case using a ble_adv_proxy.
 
-## Step 3.2b: Manual Input (Expert) Flow
-Using this flow means you KNOW what you are doing, for instance you may be migrating from an existing ESPHome Component (ble_adv_controller, lampsmart_pro_light, ...):
-* If no `encoding` is provided (`lampsmart_pro_light` config), then it means the codec is `lampsmart_pro_v2`
-* If no `index` is provided in your config, then is it 0.
-* If you have not defined any `forced_id` in your configuration, then it means it was extracted from the `name` parameter of the config using a hash. You can extract the corresponding `forced_id` using this [conversion page](https://nicoiit.github.io/esphome_hash.html).
-* In case of `ZhiJia` or `ZhiGuang` base encoder, you may need to reverse the `Foced Id` to have it work:
-```
-0xABCD => 0xCDAB
-0xABCDEF => 0xEFCDAB
-0xABCDEF12 => 0x12EFCDAB
-```
-
-Anyway there is no guarantee this would work, I advise to use either the Pairing Flow or the Duplicate Flow in case it is not working.
-
-## Step 3.2c: Pairing Flow
+## Step 3.2b: Pairing Flow
 There is no miracle here: if you do not know what App to select in the list, then you should not be there...
 If you are sure that the selected App can control your device, but the pairing failed, please ensure you are following the Pairing procedure properly and retry.
 If it still does not work then it is probably a Bluetooth Range issue:
