@@ -50,7 +50,10 @@ It requires a compatible Shelly Device:
 
 If your Shelly Device is not detected as a compatible Bluetooth Adapter, you can check the [Tool Diagnostic Dump](https://github.com/NicoIIT/ha-ble-adv/wiki/Diagnostic-Dumps#the-tool-generated-diagnostic-dump) and search for 'Discarded' log for the reason why.
 
-WARNING: due to some technical constraints, such Adapter cannot control some Devices with some protocols (Ruixin and some Remote Protocols), still it should be compatible with most Phone App protocols.
+> [!WARNING]
+> Due to some technical limitations, the Shelly Bluetooth Adapter may NOT be able to control some devices, and this cannot be predicted as it mostly depends on the implementation on the Device side, and not the controlling Phone App / Remote...
+
+In the details, it is not possible to specify the AD Flags in the message, which is not important in Standard Bluetooth, but given those devices are [not using standard Bluetooth](https://github.com/NicoIIT/ha-ble-adv/wiki/How-it-is-working), they may wait for some specific value in the message as the ones sent by phone Apps, which are not the ones sent by the Shelly adapter. In such case there is nothing to do: the recommendation is to use a `ble_adv_proxy` which is 100% compatible with all Devices.
 
 ## Step 1.3: Physical Configuration
 Most of the issues are due to Bluetooth Range so for test purpose you should ensure that:
@@ -90,6 +93,8 @@ If no configuration is discovered when you press the button of the controller:
 If one or several configurations are detected but that none of them are making the light blink, then it is probably a Bluetooth Range issue:
 * First of all please recheck Step 1.3.
 * You can check it with the dedicated [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-Bluetooth-Range-of-a-ble_adv_proxy) in case using a ble_adv_proxy.
+
+Another possible cause is if you use a Shelly Bluetooth Adapter and that the Device is not supporting it (see warning in step 1.2c).
 
 ## Step 3.2b: Pairing Flow
 There is no miracle here: if you do not know what App to select in the list, then you should not be there...
