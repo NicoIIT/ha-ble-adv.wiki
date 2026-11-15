@@ -85,14 +85,14 @@ Please be sure the controller you want to duplicate the config from is properly 
 ### Step 3.2a.1: Discovery 
 If no configuration is discovered when you press the button of the controller:
 * First of all please recheck Step 1.3.
-* If the controller you want to duplicate is a Supported Phone App then you probably have a technical issue with your Bluetooth Adapter. If you have a `ble_adv_proxy` you can check the Bluetooth Range with this [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-Bluetooth-Range-of-a-ble_adv_proxy).
+* If the controller you want to duplicate is a Supported Phone App then you probably have a technical issue with your Bluetooth Adapter. You can check the Bluetooth Range with this [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-the-range-of-a-Bluetooth-Adapter).
 * If the controller you want to duplicate is a Physical Remote then it is possible that it is not supported yet, you can request to have it supported via the dedicated [New Physical Remote Feature Request](https://github.com/NicoIIT/ha-ble-adv/issues/new?template=new_remote.yml).
 
 ### Step 3.2a.2: Validation
 
 If one or several configurations are detected but that none of them are making the light blink, then it is probably a Bluetooth Range issue:
 * First of all please recheck Step 1.3.
-* You can check it with the dedicated [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-Bluetooth-Range-of-a-ble_adv_proxy) in case using a ble_adv_proxy.
+* You can check it with the dedicated [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-the-range-of-a-Bluetooth-Adapter)
 
 Another possible cause is if you use a Shelly Bluetooth Adapter and that the Device is not supporting it (see warning in step 1.2c).
 
@@ -101,7 +101,7 @@ There is no miracle here: if you do not know what App to select in the list, the
 If you are sure that the selected App can control your device, but the pairing failed, please ensure you are following the Pairing procedure properly and retry.
 If it still does not work then it is probably a Bluetooth Range issue:
 * First of all please recheck Step 1.3.
-* You can check it with the dedicated [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-Bluetooth-Range-of-a-ble_adv_proxy) in case using a ble_adv_proxy.
+* You can check it with the dedicated [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-the-range-of-a-Bluetooth-Adapter).
 
 ## Step 3.3: Device unique_id
 The software is built ensuring an integration is not emitting the same command than another integration. As a consequence if one try to add an integration with the same (codec/id/index) parameters than another existing one, then it is rejected with the error:
@@ -233,4 +233,4 @@ You can invert the commands sent by HA by reconfiguring your device(see configur
 ### 4.16 I cannot download the Diagnostic Dump
 Since HA 2026.8.3 (at least), the call to an external link (used by the Config Flow to download the Diagnostic Dump) must use a complete url, and not a relative url. The problem is that as integration owner we have no knowledge of it, and we can only rely on the URL provided by HA using the standard `get_url` feature.
 
-If you are behind a proxy, this feature relies on the fact you properly configured at least the [external_url](https://www.home-assistant.io/integrations/homeassistant/#external_url).
+If you are behind a proxy, this feature relies on the fact you properly configured at least the [external_url](https://www.home-assistant.io/integrations/homeassistant/#external_url). An upgrade to this component version 2.2.15 minimum is also needed.
