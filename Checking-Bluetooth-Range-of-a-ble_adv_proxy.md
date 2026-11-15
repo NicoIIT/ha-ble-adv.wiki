@@ -1,3 +1,6 @@
+> [!WARNING]
+> DEPRECATED - Please use https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-the-range-of-a-Bluetooth-Adapter
+
 # Purpose
 A common issue is that the ESP32 hosting a `ble_adv_proxy` may not be working or would have a very limited Bluetooth range that does not reach the device, and it could be quite difficult to investigate. What we propose here is to generate a fake BLE ADV message from HA, check that it is reaching the `ble_adv_proxy` and the device by using a phone next to the device to listen to BLE ADV messages using `BLE Scanner` phone Application.
 
