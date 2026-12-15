@@ -57,8 +57,11 @@ In the details, it is not possible to specify the AD Flags in the message, which
 
 ## Step 1.3: Physical Configuration
 Most of the issues are due to Bluetooth Range so for test purpose you should ensure that:
-* You (and your phone) are located less than 3 meters away from the Bluetooth Adapter, and in direct view (no wall).
-* The device you want to control is located less than 3 meters away from the Bluetooth Adapter, and in direct view (no wall).
+* You (and your phone) are located less than 2 meters away from the Bluetooth Adapter, and in direct view (no wall).
+* The device you want to control is located less than 2 meters away from the Bluetooth Adapter, and in direct view (no wall).
+
+> [!WARNING]
+> Please be aware the Bluetooth Range of your Adapter is usually _very_ different in reception and in broadcast: it can listen to messages emitted 10 meters away and behind a wall, whereas sometimes the messages it broadcasts cannot be listened by a Device more than 2 or 3 meters away and with no obstacle. You can check the range of your Adapter in broadcast using this [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-the-range-of-a-Bluetooth-Adapter).
 
 # Step 2: ha-ble-adv component Install
 This is the step concerning the installation of the component using HACS. Nobody ever reported an issue at this step. In case you have issue at install time please refer to HACS doc.
@@ -84,24 +87,21 @@ Please be sure the controller you want to duplicate the config from is properly 
 
 ### Step 3.2a.1: Discovery 
 If no configuration is discovered when you press the button of the controller:
-* First of all please recheck Step 1.3.
-* If the controller you want to duplicate is a Supported Phone App then you probably have a technical issue with your Bluetooth Adapter. You can check the Bluetooth Range with this [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-the-range-of-a-Bluetooth-Adapter).
+* If the controller you want to duplicate is a Supported Phone App then you probably have a technical issue with your Bluetooth Adapter. Please re check the Step 1.3 and provide the result in any Issue you would open or the issue will be rejected imediately.
 * If the controller you want to duplicate is a Physical Remote then it is possible that it is not supported yet, you can request to have it supported via the dedicated [New Physical Remote Feature Request](https://github.com/NicoIIT/ha-ble-adv/issues/new?template=new_remote.yml).
 
 ### Step 3.2a.2: Validation
 
-If one or several configurations are detected but that none of them are making the light blink, then it is probably a Bluetooth Range issue:
-* First of all please recheck Step 1.3.
-* You can check it with the dedicated [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-the-range-of-a-Bluetooth-Adapter)
+If one or several configurations are detected but that none of them are making the light blink, then it is probably a Bluetooth Range issue. In order to avoid useless complex investigations by the maintainer, please re check the Step 1.3 and provide the result in any Issue you would open or the issue will be rejected imediately.
 
 Another possible cause is if you use a Shelly Bluetooth Adapter and that the Device is not supporting it (see warning in step 1.2c).
 
 ## Step 3.2b: Pairing Flow
-There is no miracle here: if you do not know what App to select in the list, then you should not be there...
+There is no miracle here: if you do not know what App to select in the list, then you should not be there... Any Issue open using the Pair Flow without specifying the Phone App will be immediately rejected.
+
 If you are sure that the selected App can control your device, but the pairing failed, please ensure you are following the Pairing procedure properly and retry.
-If it still does not work then it is probably a Bluetooth Range issue:
-* First of all please recheck Step 1.3.
-* You can check it with the dedicated [procedure](https://github.com/NicoIIT/ha-ble-adv/wiki/Checking-the-range-of-a-Bluetooth-Adapter).
+
+If it still does not work then it is probably a Bluetooth Range issue. In order to avoid useless complex investigations by the maintainer, please re check the Step 1.3 and provide the result in any Issue you would open or the issue will be rejected imediately.
 
 ## Step 3.3: Device unique_id
 The software is built ensuring an integration is not emitting the same command than another integration. As a consequence if one try to add an integration with the same (codec/id/index) parameters than another existing one, then it is rejected with the error:
